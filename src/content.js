@@ -5,7 +5,7 @@
 
 // Images ka format. JPG mein badlo toh yahan '.jpg' likh dena.
 const EXT = '.png';
-export const img = (name) => '/images/' + name + (name === 'about' ? '.jpg' : EXT);
+export const img = (name) => import.meta.env.BASE_URL + 'images/' + name + (name === 'about' ? '.jpg' : EXT);
 export const site = {
   name: 'WITYZ Global Commodities',
   short: 'WITYZ',
