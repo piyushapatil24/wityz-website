@@ -1,0 +1,139 @@
+import { Link } from 'react-router-dom';
+import { site, home, pillars, verticals, process, regions, img } from '../content.js';
+
+export default function Home() {
+  return (
+    <>
+      {/* 1. HERO — cargo ship background */}
+      <section className="hero" style={{ backgroundImage: `url('${img('hero')}')` }}>
+        <div className="hero-overlay" />
+        <div className="container hero-content">
+          <p className="eyebrow">Trade · Supply · Partner · Grow</p>
+          <h1>
+            {home.heroTitle} <span>{home.heroHighlight}</span>
+          </h1>
+          <p className="lead">{home.heroText}</p>
+          <div className="actions">
+            <Link to="/commodities" className="btn btn-gold">Explore Commodities</Link>
+            <Link to="/contact" className="btn btn-outline-light">Business Inquiry</Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. 4 STRENGTHS */}
+      <section className="pillars">
+        <div className="container">
+          <div className="pillars-grid">
+            {pillars.map((p, i) => (
+              <div className="pillar" key={p.title}>
+                <span className="pillar-no">0{i + 1}</span>
+                <h3>{p.title}</h3>
+                <p>{p.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. COMPANY PROFILE */}
+      <section className="section">
+        <div className="container split">
+          <div>
+            <p className="eyebrow dark">About {site.short}</p>
+            <h2>{home.aboutTitle}</h2>
+            {home.aboutText.map((t, i) => (
+              <p className="muted" key={i}>{t}</p>
+            ))}
+            <Link to="/about" className="btn btn-navy">Company Profile</Link>
+          </div>
+          <div className="split-img" style={{ backgroundImage: `url('${img('about')}')` }} />
+        </div>
+      </section>
+
+      {/* 4. 8 BUSINESS VERTICALS */}
+      <section className="section alt">
+        <div className="container">
+          <div className="section-head">
+            <p className="eyebrow dark">What We Trade</p>
+            <h2>Our Business Verticals</h2>
+            <p className="muted">
+              Eight specialised divisions supplying the essential commodities that power industry,
+              feed populations and build infrastructure worldwide.
+            </p>
+          </div>
+
+          <div className="verticals">
+            {verticals.map((v) => (
+              <Link to={'/commodities#' + v.id} className="vcard" key={v.id}>
+                <div className="vcard-img" style={{ backgroundImage: `url('${v.image}')` }}>
+                  <span className="vcard-no">{String(v.no).padStart(2, '0')}</span>
+                </div>
+                <div className="vcard-body">
+                  <h3>{v.title}</h3>
+                  <p className="vcard-tag">{v.tagline}</p>
+                  <ul className="chips">
+                    {v.products.map((p) => <li key={p}>{p}</li>)}
+                  </ul>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. SUPPLY CHAIN */}
+      <section className="section navy">
+        <div className="container">
+          <div className="section-head">
+            <p className="eyebrow">Sourcing &amp; Supply Chain</p>
+            <h2>From Origin to Destination</h2>
+            <p className="muted">An integrated international supply chain managed end-to-end.</p>
+          </div>
+          <div className="process">
+            {process.map((s, i) => (
+              <div className="step" key={s.title}>
+                <div className="step-no">0{i + 1}</div>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. GLOBAL NETWORK */}
+      <section className="section">
+        <div className="container">
+          <div className="section-head">
+            <p className="eyebrow dark">Global Network</p>
+            <h2>Connecting Markets Worldwide</h2>
+            <p className="muted">
+              Strategically headquartered in Dubai, we serve buyers and suppliers across major trade regions.
+            </p>
+          </div>
+          <div className="regions">
+            {regions.map((r) => <span className="region" key={r}>{r}</span>)}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. BUSINESS INQUIRY */}
+      <section className="section" style={{ paddingTop: 0 }}>
+        <div className="container">
+          <div className="cta">
+            <p className="eyebrow">Business Inquiry</p>
+            <h2>Looking to buy or supply commodities?</h2>
+            <p>
+              Share your requirement — product, quantity, destination — and our trading desk
+              will respond promptly.
+            </p>
+            <div className="actions">
+              <Link to="/contact" className="btn btn-gold">Send an Inquiry</Link>
+              <a href={'mailto:' + site.email} className="btn btn-outline-light">{site.email}</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
