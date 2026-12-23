@@ -1,21 +1,34 @@
 import { Link } from 'react-router-dom';
+import WorldRoutes from '../components/WorldRoutes.jsx';
 import { site, home, pillars, verticals, process, regions, img } from '../content.js';
 
 export default function Home() {
   return (
     <>
-      {/* 1. HERO — cargo ship background */}
+      {/* 1. HERO — ship photo + animated world map */}
       <section className="hero" style={{ backgroundImage: `url('${img('hero')}')` }}>
         <div className="hero-overlay" />
+        <WorldRoutes />
         <div className="container hero-content">
-          <p className="eyebrow">Trade · Supply · Partner · Grow</p>
+          <p className="eyebrow hero-eyebrow">
+            Trade <i>•</i> Supply <i>•</i> Partner <i>•</i> Grow
+          </p>
+          <span className="hero-line" />
           <h1>
             {home.heroTitle} <span>{home.heroHighlight}</span>
           </h1>
           <p className="lead">{home.heroText}</p>
           <div className="actions">
-            <Link to="/commodities" className="btn btn-gold">Explore Commodities</Link>
-            <Link to="/contact" className="btn btn-outline-light">Business Inquiry</Link>
+            <Link to="/commodities" className="btn btn-gold btn-icon">
+              Explore Commodities <span aria-hidden="true">→</span>
+            </Link>
+            <Link to="/contact" className="btn btn-outline-light btn-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                <path d="M4 5h16v11H9l-5 4z" strokeLinejoin="round" />
+                <path d="M8 9.5h8M8 12.5h5" strokeLinecap="round" />
+              </svg>
+              Business Inquiry
+            </Link>
           </div>
         </div>
       </section>

@@ -4,27 +4,48 @@ import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
 import Home from './pages/Home.jsx';
 import About from './pages/About.jsx';
+import Commodities from './pages/Commodities.jsx';
+import Products from './pages/Products.jsx';
+import GlobalNetwork from './pages/GlobalNetwork.jsx';
+import SourcingSupply from './pages/SourcingSupply.jsx';
+import Partners from './pages/Partners.jsx';
+import Contact from './pages/Contact.jsx';
 
-// Jo pages abhi nahi bane, unke liye temporary page
-function ComingSoon() {
+// Galat link khulne par yeh page dikhega
+function NotFound() {
   return (
     <section className="coming">
       <div className="container">
-        <h2>Coming soon</h2>
-        <p className="muted">This page is being prepared.</p>
+        <p className="eyebrow dark">404</p>
+        <h2>Page not found</h2>
+        <p className="muted">The page you are looking for does not exist or has been moved.</p>
         <Link to="/" className="btn btn-navy">Back to Home</Link>
       </div>
     </section>
   );
 }
 
-export default function App() {
-  const { pathname } = useLocation();
+// Har page ka browser tab title (Google SEO ke liye bhi zaroori)
+const titles = {
+  '/': 'WITYZ Global Commodities | International Commodity Trading, Dubai',
+  '/about': 'About Us | WITYZ Global Commodities',
+  '/commodities': 'Our Commodities | WITYZ Global Commodities',
+  '/products': 'Products | WITYZ Global Commodities',
+  '/global-network': 'Global Network | WITYZ Global Commodities',
+  '/sourcing-supply': 'Sourcing & Supply | WITYZ Global Commodities',
+  '/partners': 'Partners | WITYZ Global Commodities',
+  '/contact': 'Contact Us | WITYZ Global Commodities',
+};
 
-  // Naya page khule toh upar se shuru ho
+export default function App() {
+  const { pathname, hash } = useLocation();
+
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    // Tab ka title badlo
+    document.title = titles[pathname] || 'Page Not Found | WITYZ Global Commodities';
+    // Naya page upar se shuru ho (#coal jaisa link ho toh wahin rehne do)
+    if (!hash) window.scrollTo(0, 0);
+  }, [pathname, hash]);
 
   return (
     <>
@@ -33,7 +54,13 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
-          <Route path="*" element={<ComingSoon />} />
+          <Route path="/commodities" element={<Commodities />} />
+          <Route path="/products" element={<Products />} />
+          <Route path="/global-network" element={<GlobalNetwork />} />
+          <Route path="/sourcing-supply" element={<SourcingSupply />} />
+          <Route path="/partners" element={<Partners />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       <Footer />

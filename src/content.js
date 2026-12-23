@@ -5,8 +5,7 @@
 
 // Images ka format. JPG mein badlo toh yahan '.jpg' likh dena.
 const EXT = '.png';
-export const img = (name) => '/images/' + name + EXT;
-
+export const img = (name) => '/images/' + name + (name === 'about' ? '.jpg' : EXT);
 export const site = {
   name: 'WITYZ Global Commodities',
   short: 'WITYZ',
@@ -20,7 +19,7 @@ export const home = {
   heroTitle: 'Connecting Markets',
   heroHighlight: 'Across the World',
   heroText:
-    'WITYZ Global Commodities is a Dubai-based international trading company sourcing and supplying energy, metals, fertilizers, agricultural and bulk commodities to buyers across the globe.',
+    'A Dubai-based international trading company sourcing and supplying energy, metals, fertilizers, agricultural and bulk commodities to buyers worldwide.',
   aboutTitle: 'A trusted partner in global commodity trade',
   aboutText: [
     'From our base in Dubai — one of the world\u2019s leading trade hubs — WITYZ connects reliable producers with industrial buyers, distributors and governments worldwide.',
@@ -123,5 +122,192 @@ export const about = {
     'World-class ports, free zones and logistics',
     'Strong banking and trade-finance ecosystem',
     'Access to markets across three continents',
+  ],
+};
+
+
+// ===== CONTACT PAGE =====
+export const contact = {
+  // Web3Forms ki free key yahan paste karo (Step 5 dekho).
+  // Khaali rahegi toh form visitor ka email app khol dega.
+  web3formsKey: '',
+  hours: 'Sunday – Thursday, 9:00 AM – 6:00 PM (GST)',
+  inquiryTypes: ['I want to buy', 'I want to supply', 'Partnership', 'Other'],
+};
+
+
+// ===== PRODUCTS PAGE — har product ki short jaankari =====
+export const productInfo = {
+  // 1. Energy & Petroleum
+  'Crude Oil': 'Light, medium and heavy crude grades supplied to refineries on spot and term contracts.',
+  'Petroleum Products': 'Refined fuels including diesel (EN590), gasoline, jet fuel and naphtha.',
+  'LNG': 'Liquefied natural gas cargoes for power generation, industry and city gas networks.',
+  'LPG': 'Propane, butane and mixed LPG for domestic, commercial and industrial use.',
+  'Bitumen': 'Penetration and viscosity grade bitumen for road construction and waterproofing.',
+  'Fuel Oil': 'High and low sulphur fuel oil for power plants, industry and marine bunkering.',
+
+  // 2. Coal
+  'Coal': 'A broad range of coal grades for power, cement and industrial applications.',
+  'Coking Coal': 'Metallurgical coal for steel production, supplied to specified quality parameters.',
+  'Thermal Coal': 'Steam coal in various calorific values (GAR/NAR) for power generation.',
+
+  // 3. Metals & Minerals
+  'Iron Ore': 'Iron ore fines, lumps and pellets for steel mills and pellet plants.',
+  'Steel Products': 'HR/CR coils, rebars, billets, plates, pipes and structural steel.',
+  'Copper': 'Copper cathodes, concentrates, wire rods and scrap.',
+  'Aluminium': 'Primary aluminium ingots, billets and alloys for manufacturing.',
+  'Gold': 'Gold bullion and doré, traded in compliance with international standards.',
+  'Other Minerals': 'Manganese, chrome, bauxite, gypsum and other industrial minerals.',
+
+  // 4. Fertilizers
+  'Fertilizers': 'A complete range of nitrogen, phosphate and potash fertilizers.',
+  'Urea': 'Granular and prilled urea (46% N) for agriculture and industrial use.',
+  'DAP / MAP': 'Diammonium and monoammonium phosphate for high-yield crop nutrition.',
+  'NPK Fertilizer': 'Compound NPK fertilizers in multiple grades for balanced nutrition.',
+
+  // 5. Construction
+  'Cement': 'Ordinary Portland Cement (OPC), clinker and blended cements in bulk and bags.',
+  'Industrial Raw Materials': 'Gypsum, limestone, slag, aggregates and other construction inputs.',
+
+  // 6. Petrochemicals
+  'Petrochemicals': 'Polymers (PE, PP, PVC), methanol, base oils and chemical feedstocks.',
+
+  // 7. Agricultural Products
+  'Agricultural Products': 'Food and feed commodities sourced from leading producing regions.',
+  'Grains': 'Barley, pulses, soybeans and other grains for food and feed industries.',
+  'Wheat': 'Milling and feed wheat with full quality certification.',
+  'Corn / Maize': 'Yellow and white maize for animal feed, starch and food processing.',
+  'Rice': 'Basmati and non-basmati rice varieties for global food markets.',
+  'Sugar': 'ICUMSA 45 refined sugar and raw sugar for food and beverage industries.',
+  'Vegetable Oils': 'Sunflower, palm, soybean and rapeseed oils — crude and refined.',
+
+  // 8. Bulk Commodities
+  'Other Bulk Commodities': 'Dry and liquid bulk cargoes sourced and shipped on request.',
+};
+
+// ===== GLOBAL NETWORK PAGE =====
+// ⚠️ Yeh EXAMPLE countries hain — apne asli markets ke hisaab se badlo
+export const network = {
+  hub: {
+    city: 'Dubai, United Arab Emirates',
+    text: 'Our headquarters sits at the crossroads of East and West — giving us direct access to the Gulf, Asia, Africa and Europe through world-class ports, free zones and trade-finance networks.',
+  },
+  regions: [
+    {
+      name: 'Middle East & GCC',
+      role: 'Headquarters & regional hub',
+      countries: ['United Arab Emirates', 'Saudi Arabia', 'Oman', 'Qatar', 'Kuwait', 'Bahrain'],
+    },
+    {
+      name: 'South Asia',
+      role: 'Key buyer & supplier markets',
+      countries: ['India', 'Pakistan', 'Bangladesh', 'Sri Lanka', 'Nepal'],
+    },
+    {
+      name: 'East & Southeast Asia',
+      role: 'Manufacturing & demand centres',
+      countries: ['China', 'Indonesia', 'Malaysia', 'Vietnam', 'Singapore'],
+    },
+    {
+      name: 'Africa',
+      role: 'Growth markets & resource origins',
+      countries: ['Egypt', 'Kenya', 'Nigeria', 'South Africa', 'Tanzania'],
+    },
+    {
+      name: 'Europe',
+      role: 'Industrial & agricultural trade',
+      countries: ['Turkey', 'Netherlands', 'Romania', 'Spain', 'Georgia'],
+    },
+    {
+      name: 'Americas',
+      role: 'Agricultural & energy origins',
+      countries: ['Brazil', 'United States', 'Argentina', 'Colombia'],
+    },
+  ],
+  capabilities: [
+    { title: 'Supplier Network', text: 'Relationships with qualified producers, refiners, mines and mills in major origin markets.' },
+    { title: 'Buyer Network', text: 'Industrial end-users, distributors and government agencies across growing economies.' },
+    { title: 'Logistics Partners', text: 'Shipping lines, charterers, freight forwarders and port agents for seamless movement.' },
+    { title: 'Inspection & Compliance', text: 'Independent surveyors and full documentation to international trade standards.' },
+  ],
+};
+
+// ===== SOURCING & SUPPLY PAGE =====
+export const sourcing = {
+  intro: [
+    'WITYZ manages the complete commodity supply chain — from identifying the right origin to delivering at the buyer\u2019s port or warehouse.',
+    'Every transaction is backed by qualified suppliers, independent inspection, secure trade-finance instruments and experienced logistics partners.',
+  ],
+  steps: [
+    { title: 'Requirement & Inquiry', text: 'We understand your product, specification, quantity, destination and timeline.' },
+    { title: 'Sourcing & Supplier Qualification', text: 'We identify and verify reliable producers, refiners and mills in the right origin markets.' },
+    { title: 'Offer & Contract', text: 'Transparent offers and clear contracts covering price, quality, delivery and payment terms.' },
+    { title: 'Quality Inspection', text: 'Independent surveyors verify quality and quantity at loading, with full certification.' },
+    { title: 'Logistics & Shipping', text: 'Vessel chartering, freight booking, port handling and complete shipping documentation.' },
+    { title: 'Delivery & After-Sales', text: 'On-time delivery at destination, with ongoing support for repeat and long-term supply.' },
+  ],
+  shippingTerms: [
+    { code: 'FOB', name: 'Free On Board' },
+    { code: 'CFR', name: 'Cost and Freight' },
+    { code: 'CIF', name: 'Cost, Insurance and Freight' },
+    { code: 'DAP', name: 'Delivered At Place' },
+  ],
+  paymentTerms: [
+    'Letter of Credit (LC)',
+    'Documentary Collection',
+    'Telegraphic Transfer (TT)',
+    'Terms agreed per contract',
+  ],
+  quality: [
+    'Independent third-party inspection at loading port',
+    'Certificate of Origin, Quality and Quantity',
+    'Full shipping documentation (B/L, invoice, packing list)',
+    'KYC and compliance checks on all counterparties',
+    'Adherence to international trade and sanctions regulations',
+    'Traceable sourcing from qualified producers',
+  ],
+};
+
+
+// ===== PARTNERS PAGE =====
+export const partners = {
+  buyers: {
+    title: 'For Buyers',
+    text: 'Industrial end-users, distributors and government agencies looking for a dependable source of commodities.',
+    benefits: [
+      'Access to multiple qualified origins',
+      'Competitive, market-driven pricing',
+      'Consistent quality with independent inspection',
+      'Flexible Incoterms and payment structures',
+      'Reliable volumes for spot and long-term contracts',
+    ],
+    cta: 'Become a Buyer',
+  },
+  suppliers: {
+    title: 'For Suppliers',
+    text: 'Producers, refiners, mines, mills and manufacturers looking to reach new international markets.',
+    benefits: [
+      'Access to buyers across six trade regions',
+      'Professional, transparent contracting',
+      'Secure trade-finance instruments',
+      'Logistics and documentation support',
+      'Long-term offtake opportunities',
+    ],
+    cta: 'Become a Supplier',
+  },
+  industries: [
+    'Oil Refineries & Energy Companies',
+    'Power Plants & Utilities',
+    'Steel Mills & Foundries',
+    'Cement & Construction Companies',
+    'Fertilizer Distributors & Agri-businesses',
+    'Food Processors & FMCG',
+    'Chemical & Plastics Manufacturers',
+    'Government & Public Sector Buyers',
+  ],
+  steps: [
+    { title: 'Get in Touch', text: 'Send us your company details and what you buy or supply.' },
+    { title: 'Verification', text: 'We complete a quick KYC and understand your requirements in detail.' },
+    { title: 'Start Trading', text: 'Receive offers or orders and begin a long-term partnership.' },
   ],
 };
