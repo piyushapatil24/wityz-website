@@ -136,6 +136,73 @@ export const contact = {
 };
 
 
+// ===== PRIVACY POLICY PAGE =====
+// Website mein kuch naya jodo jo data leta ho (analytics, chat, form service) toh yahan bhi likho.
+export const privacy = {
+  updated: '24 December 2026',
+  sections: [
+    {
+      title: 'Who we are',
+      text: ['WITYZ Global Commodities ("WITYZ", "we") is a commodity trading company based in Dubai, United Arab Emirates. This policy covers wityz.com and the inquiries and applications you send us through it.'],
+    },
+    {
+      title: 'What we collect',
+      text: ['We receive the details you choose to send us:'],
+      list: [
+        'Contact details: your name, position, email address and phone or WhatsApp number.',
+        'Company details: company name, business type, country, city, website and trade licence or registration number.',
+        'Trade details: commodity, quantity, route, transport, delivery terms and any message you write.',
+      ],
+    },
+    {
+      title: 'How we use it',
+      list: [
+        'To reply to your inquiry and prepare quotations.',
+        'To review your application and check company details.',
+        'To look for a suitable buyer, supplier, shipping company or trade partner for you.',
+        'To meet our legal and compliance duties.',
+      ],
+    },
+    {
+      title: 'Who we share it with',
+      text: [
+        'If you apply through Connect a Company, we may share your company and trade details with suitable companies to make an introduction. The form asks for your agreement before you submit it.',
+        'We may also share details with service providers who help us run our email and website, and with authorities when the law requires it. We do not sell your personal details.',
+      ],
+    },
+    {
+      title: 'Cookies and other services',
+      text: ['We do not set our own cookies or use visitor tracking on this website. Some outside services receive technical information, such as your IP address, when a page loads:'],
+      list: [
+        'GitHub Pages hosts this website.',
+        'Google Fonts provides the lettering.',
+        'TradingView provides the charts on the Market Prices page and may use its own cookies there.',
+      ],
+    },
+    {
+      title: 'Links to other websites',
+      text: ['Our News and Market Prices pages link to other websites. Their own privacy policies apply once you open them.'],
+    },
+    {
+      title: 'Where your details are handled',
+      text: ['We work with companies in many countries, so your details may be handled outside your own country, including by the services and companies described above.'],
+    },
+    {
+      title: 'How long we keep it',
+      text: ['We keep your details for as long as we need them for your inquiry, our business relationship or our legal duties. After that we delete them.'],
+    },
+    {
+      title: 'Your rights',
+      text: ['Depending on the law that applies to you, you can ask us to show you the details we hold, correct them, delete them or stop using them. You can also withdraw your agreement at any time. This does not change what we did before you withdrew it.'],
+    },
+    {
+      title: 'Changes to this policy',
+      text: ['When we change this policy, we will publish the new version here and update the date at the top.'],
+    },
+  ],
+};
+
+
 // ===== CONNECT PAGE — company application form =====
 export const connect = {
   businessTypes: ['Producer / Manufacturer', 'Trader', 'Importer', 'Exporter', 'Distributor', 'End User', 'Shipping / Logistics', 'Other'],

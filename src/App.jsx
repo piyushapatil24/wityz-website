@@ -13,6 +13,8 @@ import MarketPrices from './pages/MarketPrices.jsx';
 import Connect from './pages/Connect.jsx';
 import News from './pages/News.jsx';
 import Contact from './pages/Contact.jsx';
+import PrivacyPolicy from './pages/PrivacyPolicy.jsx';
+import { pages } from './pages.js';
 
 // Galat link khulne par yeh page dikhega
 function NotFound() {
@@ -28,27 +30,12 @@ function NotFound() {
   );
 }
 
-// Har page ka browser tab title (Google SEO ke liye bhi zaroori)
-const titles = {
-  '/': 'WITYZ Global Commodities | International Commodity Trading, Dubai',
-  '/about': 'About Us | WITYZ Global Commodities',
-  '/commodities': 'Our Commodities | WITYZ Global Commodities',
-  '/products': 'Products | WITYZ Global Commodities',
-  '/global-network': 'Global Network | WITYZ Global Commodities',
-  '/sourcing-supply': 'Sourcing & Supply | WITYZ Global Commodities',
-  '/partners': 'Partners | WITYZ Global Commodities',
-  '/connect': 'Connect a Company | WITYZ Global Commodities',
-  '/market-prices': 'Commodity Market Prices | WITYZ Global Commodities',
-  '/news': 'Commodity News | WITYZ Global Commodities',
-  '/contact': 'Contact Us | WITYZ Global Commodities',
-};
-
 export default function App() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
     // Tab ka title badlo
-    document.title = titles[pathname] || 'Page Not Found | WITYZ Global Commodities';
+    document.title = pages[pathname.replace(/(.)\/$/, '$1')]?.title || 'Page Not Found | WITYZ Global Commodities';
     // Naya page upar se shuru ho (#coal jaisa link ho toh wahin rehne do)
     if (!hash) window.scrollTo(0, 0);
   }, [pathname, hash]);
@@ -69,6 +56,7 @@ export default function App() {
           <Route path="/market-prices" element={<MarketPrices />} />
           <Route path="/news" element={<News />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

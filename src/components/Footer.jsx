@@ -48,6 +48,7 @@ export default function Footer() {
 
       <div className="container footer-bottom">
         <span>© {new Date().getFullYear()} {site.name}. All rights reserved.</span>
+        <Link to="/privacy-policy">Privacy Policy</Link>
         <span>Trade · Supply · Partner · Grow</span>
       </div>
     </footer>

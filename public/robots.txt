@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wityz.com/sitemap.xml

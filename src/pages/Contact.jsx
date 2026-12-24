@@ -122,6 +122,11 @@ export default function Contact() {
               {status === 'sending' ? 'Sending…' : 'Submit Inquiry'}
             </button>
 
+            <p className="form-privacy">
+              Read how we use your details in our{' '}
+              <a href={import.meta.env.BASE_URL + 'privacy-policy'} target="_blank" rel="noopener">Privacy Policy</a>.
+            </p>
+
             {status === 'sent' && (
               <p className="form-ok">✓ Thank you! Your inquiry has been sent. Our team will contact you shortly.</p>
             )}

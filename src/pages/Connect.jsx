@@ -212,7 +212,8 @@ export default function Connect() {
                   <input type="checkbox" name="agree" required />
                   <span>
                     These details are correct. WITYZ may contact me and share this requirement with suitable
-                    companies to make an introduction. *
+                    companies to make an introduction, as explained in the{' '}
+                    <a href={import.meta.env.BASE_URL + 'privacy-policy'} target="_blank" rel="noopener">Privacy Policy</a>. *
                   </span>
                 </label>
               </fieldset>
