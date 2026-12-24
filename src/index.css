@@ -9,8 +9,8 @@
   --muted: #5b6578;
   --bg-alt: #f5f6f9;
   --border: #e2e6ee;
-  --serif: 'Playfair Display', Georgia, serif;
-  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --serif: 'Roboto', system-ui, 'Segoe UI', Arial, sans-serif; /* headings */
+  --sans: 'Roboto', system-ui, 'Segoe UI', Arial, sans-serif;  /* baaki text */
 }
 
 * { box-sizing: border-box; }
@@ -24,6 +24,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font-family: inherit; }
 h1, h2, h3 { font-family: var(--serif); line-height: 1.2; margin: 0 0 0.5em; font-weight: 700; }
 h1 { font-size: clamp(2.2rem, 5.5vw, 4rem); }
 h2 { font-size: clamp(1.7rem, 3.5vw, 2.6rem); color: var(--navy); }
@@ -584,9 +585,11 @@ p { margin: 0 0 1em; }
 /* Design ke aur kareeb */
 .brand .logo-sub { color: #fff; }
 .pillars .container { max-width: 1440px; }
-.hero-map { top: 3%; left: 35%; width: min(31vw, 600px); }
-.hero-eyebrow { letter-spacing: 0.16em; }
-.hero-eyebrow i { margin: 0 12px; }
+@media (min-width: 1101px) {
+  .hero-map { top: 3%; left: 35%; width: min(31vw, 600px); }
+  .hero-eyebrow { letter-spacing: 0.16em; }
+  .hero-eyebrow i { margin: 0 12px; }
+}
 .hero .lead { letter-spacing: 0.02em; }
 @media (min-width: 1101px) {
   .hero-overlay {
