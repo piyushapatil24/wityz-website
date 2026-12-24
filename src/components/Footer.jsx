@@ -21,6 +21,7 @@ export default function Footer() {
             <li><Link to="/global-network">Global Network</Link></li>
             <li><Link to="/sourcing-supply">Sourcing &amp; Supply</Link></li>
             <li><Link to="/partners">Partners</Link></li>
+            <li><Link to="/news">News</Link></li>
             <li><Link to="/contact">Contact Us</Link></li>
           </ul>
         </div>

@@ -10,6 +10,7 @@ const links = [
   { to: '/global-network', label: 'Global Network' },
   { to: '/sourcing-supply', label: 'Sourcing & Supply' },
   { to: '/partners', label: 'Partners' },
+  { to: '/news', label: 'News' },
 ];
 
 const Chevron = () => (

@@ -598,3 +598,76 @@ p { margin: 0 0 1em; }
       linear-gradient(0deg, rgba(11, 31, 58, 0.3) 0%, rgba(11, 31, 58, 0) 25%);
   }
 }
+
+/* ========== NEWS ========== */
+.news-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 34px; }
+.news-head h2 { margin-bottom: 8px; }
+.news-live { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--muted); font-size: 0.88rem; white-space: nowrap; }
+.news-live i { width: 8px; height: 8px; border-radius: 50%; background: #1f9d5a; animation: news-pulse 2s infinite; }
+@keyframes news-pulse { 50% { box-shadow: 0 0 0 5px rgba(31, 157, 90, 0.18); } }
+.news-img { display: block; background: var(--navy-2) center / cover; }
+.news-body { display: flex; flex-direction: column; }
+.news-cat { color: #86661f; font-size: 0.8rem; font-weight: 600; }
+.news-title {
+  color: var(--navy); font-weight: 600; line-height: 1.35; margin: 6px 0 10px;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
+}
+.news-meta { color: var(--muted); font-size: 0.82rem; margin-top: auto; }
+.news-big:hover .news-title, .news-row:hover .news-title, .news-card:hover .news-title { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
+
+.news-home { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; }
+.news-big { position: relative; display: flex; align-items: flex-end; min-height: 460px; border-radius: 6px; overflow: hidden; }
+.news-big .news-img { position: absolute; inset: 0; }
+.news-big .news-body {
+  position: relative; width: 100%; padding: 110px 32px 30px;
+  background: linear-gradient(0deg, rgba(7, 22, 41, 0.96) 35%, rgba(7, 22, 41, 0));
+}
+.news-big .news-cat { color: var(--gold-light); font-size: 0.9rem; }
+.news-big .news-title { color: #fff; font-size: 1.65rem; line-height: 1.28; }
+.news-big .news-meta { color: rgba(255, 255, 255, 0.8); font-size: 0.9rem; }
+.news-rows { display: grid; grid-auto-rows: 1fr; gap: 14px; }
+.news-row { display: grid; grid-template-columns: 130px 1fr; background: #fff; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.news-row .news-body { padding: 12px 18px; }
+.news-row .news-title { -webkit-line-clamp: 2; margin: 3px 0 6px; }
+
+.news-page { padding-top: 48px; }
+.news-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; margin-bottom: 30px; }
+.news-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.news-tabs button {
+  padding: 9px 16px; border: 1px solid var(--border); border-radius: 4px; background: #fff;
+  color: var(--navy); font-size: 0.88rem; font-weight: 600; cursor: pointer;
+}
+.news-tabs button:hover { border-color: var(--navy); }
+.news-tabs button[aria-pressed='true'] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.news-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.news-grid .news-big { grid-column: span 2; grid-row: span 2; min-height: 400px; }
+.news-card .news-body { padding: 24px; flex: 1; min-height: 188px; }
+.news-card .news-title { font-size: 1.12rem; }
+.news-note { color: var(--muted); font-size: 0.85rem; max-width: 760px; margin: 44px 0 0; }
+
+@media (max-width: 1000px) {
+  .news-home { grid-template-columns: 1fr; }
+  .news-big { min-height: 380px; }
+  .news-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .news-head { flex-direction: column; align-items: flex-start; }
+  .news-big .news-body { padding: 90px 20px 22px; }
+  .news-big .news-title { font-size: 1.3rem; }
+  .news-row { grid-template-columns: 96px 1fr; }
+  .news-row .news-body { padding: 12px 14px; }
+  .news-row .news-title { -webkit-line-clamp: 3; }
+  .news-grid { grid-template-columns: 1fr; gap: 14px; }
+  .news-grid .news-big { grid-column: auto; grid-row: auto; min-height: 340px; }
+  .news-card .news-body { min-height: 0; padding: 20px; }
+}
+/* Chhote laptop: News link ke liye menu mein jagah */
+@media (min-width: 1281px) and (max-width: 1420px) {
+  .nav-inner { gap: 18px; }
+  .brand { padding-right: 18px; }
+  .nav-links { gap: 10px; }
+  .nav-links a { font-size: 0.88rem; }
+  .nav-links a.nav-cta { padding: 11px 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .news-live i { animation: none; } }

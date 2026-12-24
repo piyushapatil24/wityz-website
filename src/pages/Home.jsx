@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import WorldRoutes from '../components/WorldRoutes.jsx';
+import HomeNews from '../components/HomeNews.jsx';
 import { site, home, pillars, verticals, process, regions, img } from '../content.js';
 
 export default function Home() {
@@ -130,8 +131,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 7. BUSINESS INQUIRY */}
-      <section className="section" style={{ paddingTop: 0 }}>
+      {/* 7. LIVE NEWS */}
+      <HomeNews />
+
+      {/* 8. BUSINESS INQUIRY */}
+      <section className="section">
         <div className="container">
           <div className="cta">
             <p className="eyebrow">Business Inquiry</p>
