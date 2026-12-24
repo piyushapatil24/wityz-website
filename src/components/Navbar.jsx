@@ -9,7 +9,10 @@ const links = [
   { to: '/products', label: 'Products' },
   { to: '/global-network', label: 'Global Network' },
   { to: '/sourcing-supply', label: 'Sourcing & Supply' },
-  { to: '/partners', label: 'Partners' },
+  {
+    to: '/partners', label: 'Partners',
+    menu: [{ to: '/partners', label: 'Partner With Us' }, { to: '/connect', label: 'Connect a Company' }],
+  },
   {
     to: '/market-prices', label: 'Markets',
     menu: [{ to: '/market-prices', label: 'Market Prices' }, { to: '/news', label: 'News' }],
@@ -71,7 +74,7 @@ export default function Navbar() {
                 </div>
               </div>
             ) : l.menu ? (
-              // Markets: prices aur news
+              // Chhota menu: Partners aur Markets
               <div className="nav-drop" key={l.to}>
                 <Link to={l.to} className={l.menu.some((m) => m.to === pathname) ? 'active' : ''}>
                   {l.label} <Chevron />

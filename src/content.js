@@ -136,6 +136,34 @@ export const contact = {
 };
 
 
+// ===== CONNECT PAGE — company application form =====
+export const connect = {
+  businessTypes: ['Producer / Manufacturer', 'Trader', 'Importer', 'Exporter', 'Distributor', 'End User', 'Shipping / Logistics', 'Other'],
+  targets: [
+    { title: 'Buyer', text: 'We have goods to sell' },
+    { title: 'Supplier', text: 'We need goods' },
+    { title: 'Shipping company', text: 'We need our cargo moved' },
+    { title: 'Trade partner', text: 'We want a long-term partner' },
+  ],
+  modes: [
+    { title: 'Sea', text: 'Ship' },
+    { title: 'Air', text: 'Cargo flight' },
+    { title: 'Road', text: 'Truck' },
+    { title: 'Rail', text: 'Train' },
+    { title: 'Not sure', text: 'Advise us' },
+  ],
+  frequency: ['One time', 'Every month', 'Every quarter', 'Yearly contract'],
+  cargo: ['Dry bulk', 'Liquid bulk / tanker', 'Container', 'Bags or pallets', 'Oversized cargo', 'Not sure'],
+  incoterms: ['EXW', 'FCA', 'FOB', 'CFR', 'CIF', 'DAP', 'DDP', 'Not sure'],
+  how: [
+    { title: 'You apply', text: 'Share your company, commodity and route.' },
+    { title: 'We review', text: 'Our desk checks the details and may ask for documents.' },
+    { title: 'We look for a match', text: 'We approach suitable companies in our network.' },
+    { title: 'You are introduced', text: 'When both sides agree, we connect you.' },
+  ],
+};
+
+
 // ===== PRODUCTS PAGE — har product ki short jaankari =====
 export const productInfo = {
   // 1. Energy & Petroleum

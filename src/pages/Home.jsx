@@ -141,6 +141,21 @@ export default function Home() {
       {/* 7. LIVE NEWS */}
       <HomeNews />
 
+      {/* COMPANY CONNECT */}
+      <section className="section connect-band">
+        <div className="container">
+          <div>
+            <p className="eyebrow dark">Connect a Company</p>
+            <h2>Need a buyer, supplier or ship?</h2>
+            <p className="muted">
+              Apply with your company, commodity and route. We review it and work to introduce you to the right
+              company, by sea, air, road or rail.
+            </p>
+          </div>
+          <Link to="/connect" className="btn btn-navy">Apply Now</Link>
+        </div>
+      </section>
+
       {/* 8. BUSINESS INQUIRY */}
       <section className="section">
         <div className="container">

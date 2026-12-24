@@ -2,9 +2,10 @@ import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import PageHeader from '../components/PageHeader.jsx';
 import { site, verticals, contact, img } from '../content.js';
+import { sendForm } from '../sendForm.js';
 
 export default function Contact() {
-  // Form ki halat: 'idle' | 'sending' | 'sent' | 'error'
+  // Form ki halat: 'idle' | 'sending' | 'sent' | 'mail' | 'error'
   const [status, setStatus] = useState('idle');
   // Market Prices ke "Get a Quote" se aaye toh commodity pehle se chuni hogi
   const [params] = useSearchParams();
@@ -19,35 +20,15 @@ export default function Contact() {
     // Spam bot ne chhupa hua box bhara ho toh ignore karo
     if (data.botcheck) return;
 
-    // --- Option A: Web3Forms key nahi hai -> email app kholo ---
-    if (!contact.web3formsKey) {
-      const subject = `Business Inquiry: ${data.commodity} — ${data.company || data.name}`;
-      const body =
-        `Name: ${data.name}\nCompany: ${data.company}\nEmail: ${data.email}\n` +
-        `Phone: ${data.phone}\nCountry: ${data.country}\nInquiry type: ${data.type}\n` +
-        `Commodity: ${data.commodity}\nQuantity: ${data.quantity}\n\n${data.message}`;
-      window.location.href =
-        `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      return;
-    }
-
-    // --- Option B: Web3Forms se seedha email bhejo ---
     setStatus('sending');
     try {
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          ...data,
-          access_key: contact.web3formsKey,
-          subject: `New Business Inquiry — ${data.commodity}`,
-          from_name: 'WITYZ Website',
-        }),
-      });
-      const result = await res.json();
-      if (!result.success) throw new Error();
-      setStatus('sent');
-      form.reset();
+      const result = await sendForm(`Business Inquiry: ${data.commodity} — ${data.company || data.name}`, [
+        ['Name', data.name], ['Company', data.company], ['Email', data.email], ['Phone', data.phone],
+        ['Country', data.country], ['Inquiry type', data.type], ['Commodity', data.commodity],
+        ['Quantity', data.quantity], ['Message', data.message],
+      ], data.email);
+      setStatus(result);
+      if (result === 'sent') form.reset();
     } catch {
       setStatus('error');
     }
@@ -143,6 +124,9 @@ export default function Contact() {
 
             {status === 'sent' && (
               <p className="form-ok">✓ Thank you! Your inquiry has been sent. Our team will contact you shortly.</p>
+            )}
+            {status === 'mail' && (
+              <p className="form-ok">Your email app should now be open. Press Send there to submit your inquiry.</p>
             )}
             {status === 'error' && (
               <p className="form-err">Something went wrong. Please email us directly at {site.email}.</p>
