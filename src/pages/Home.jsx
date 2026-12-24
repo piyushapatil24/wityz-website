@@ -2,8 +2,9 @@ import { Link } from 'react-router-dom';
 import WorldRoutes from '../components/WorldRoutes.jsx';
 import PriceStrip from '../components/PriceStrip.jsx';
 import HomePrices from '../components/HomePrices.jsx';
+import RegionMap from '../components/RegionMap.jsx';
 import HomeNews from '../components/HomeNews.jsx';
-import { site, home, pillars, verticals, process, regions, img } from '../content.js';
+import { site, home, pillars, verticals, process, img } from '../content.js';
 
 export default function Home() {
   return (
@@ -124,18 +125,16 @@ export default function Home() {
       </section>
 
       {/* 6. GLOBAL NETWORK */}
-      <section className="section">
+      <section className="section navy rmap-section">
         <div className="container">
           <div className="section-head">
-            <p className="eyebrow dark">Global Network</p>
+            <p className="eyebrow">Global Network</p>
             <h2>Connecting Markets Worldwide</h2>
             <p className="muted">
               Strategically headquartered in Dubai, we serve buyers and suppliers across major trade regions.
             </p>
           </div>
-          <div className="regions">
-            {regions.map((r) => <span className="region" key={r}>{r}</span>)}
-          </div>
+          <RegionMap />
         </div>
       </section>
 

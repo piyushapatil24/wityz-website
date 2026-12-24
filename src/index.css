@@ -139,12 +139,6 @@ p { margin: 0 0 1em; }
 .step p { color: rgba(255, 255, 255, 0.7); font-size: 0.95rem; }
 
 /* ========== REGIONS ========== */
-.regions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
-.region {
-  border: 1px solid var(--border); padding: 14px 26px; border-radius: 40px;
-  font-weight: 600; color: var(--navy); background: #fff;
-}
-.region::before { content: '●'; color: var(--gold); margin-right: 10px; }
 
 /* ========== INQUIRY CTA ========== */
 .cta {
@@ -795,4 +789,48 @@ p { margin: 0 0 1em; }
   .board-list .cicon { width: 32px; height: 32px; }
   .ptable .ptable-name { display: flex; align-items: center; }
   .ptable .ptable-num { padding-left: 48px; }
+}
+
+/* ========== GLOBAL NETWORK MAP (homepage) ========== */
+.section.navy.rmap-section { background: radial-gradient(ellipse at 50% 55%, #1f4f91, #153765 75%); border-top: 3px solid var(--gold); }
+.rmap { max-width: 1120px; margin: 0 auto; }
+.rmap-map { position: relative; }
+.rmap-map svg { display: block; width: 100%; height: auto; }
+.rmap-land { fill: url(#rmapGold); stroke: #1a437c; stroke-width: 1.6; transition: opacity 0.25s, filter 0.25s; }
+.rmap-land.pick { cursor: pointer; }
+.rmap-land.off { opacity: 0.35; }
+.rmap-land.on { filter: brightness(1.12) drop-shadow(0 0 10px rgba(236, 211, 148, 0.55)); }
+.rmap-route { transition: opacity 0.25s; }
+.rmap-route.off { opacity: 0.15; }
+.rmap-route path { fill: none; stroke-linecap: round; }
+.rmap-route .edge { stroke: #0b1f3a; stroke-width: 6; opacity: 0.6; }
+.rmap-route .line { stroke: #ffd766; stroke-width: 2.6; filter: drop-shadow(0 0 5px #ffcf4d); }
+.rmap-route .shine { stroke: #fffdf2; stroke-width: 3.4; stroke-dasharray: 9 91; animation: rmap-go 3.3s linear infinite; }
+.rmap-route .shine.glow { stroke: #ffe48f; stroke-width: 10; opacity: 0.45; }
+.rmap-route .end { fill: #ffd766; stroke: #0b1f3a; stroke-width: 2; }
+.rmap-route .halo { fill: #ffe48f; opacity: 0.45; transform-box: fill-box; transform-origin: center; animation: rmap-pulse 2.2s ease-out infinite; }
+.rmap-lead { stroke: #ffd766; stroke-width: 1.4; pointer-events: none; }
+@keyframes rmap-go { from { stroke-dashoffset: 9; } to { stroke-dashoffset: -91; } }
+@keyframes rmap-pulse { from { transform: scale(0.5); opacity: 0.7; } to { transform: scale(1.7); opacity: 0; } }
+.rmap-hq { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #fff; border: 3px solid var(--navy); box-shadow: 0 0 0 2px #ffd766, 0 0 16px 5px rgba(255, 215, 102, 0.8); pointer-events: none; }
+.rmap-label { position: absolute; transform: translate(-50%, -50%); padding: 7px 16px; border-radius: 30px; background: var(--navy); border: 1px solid var(--gold-light); color: #fff; font-weight: 600; font-size: 0.95rem; line-height: 1.2; white-space: nowrap; cursor: pointer; transition: all 0.25s; }
+.rmap-label.on { background: #fff; color: var(--navy); }
+.rmap-label.off { color: rgba(255, 255, 255, 0.7); border-color: rgba(227, 197, 126, 0.45); }
+.rmap-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 34px; }
+.rmap-tabs button { padding: 11px 22px; border-radius: 30px; background: none; border: 1px solid rgba(255, 255, 255, 0.3); color: #fff; font-weight: 600; font-size: 0.95rem; cursor: pointer; transition: all 0.2s; }
+.rmap-tabs button.on, .rmap-tabs button[aria-pressed='true'] { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+.rmap-info { min-height: 3.2em; margin: 20px 0 0; text-align: center; color: rgba(255, 255, 255, 0.85); }
+.rmap-info b { color: var(--gold-light); }
+@media (max-width: 760px) {
+  .rmap-map { margin: 0 -12px; }
+  .rmap-label { font-size: 0.66rem; padding: 3px 7px; }
+  .rmap-hq { width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-width: 2px; box-shadow: 0 0 0 1px #fff; }
+  .rmap-route .line { stroke-width: 4; }
+  .rmap-route .shine { stroke-width: 6; }
+  .rmap-route .edge { stroke-width: 8; }
+  .rmap-route .end { r: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rmap-route .shine { display: none; }
+  .rmap-route .halo { animation: none; }
 }
