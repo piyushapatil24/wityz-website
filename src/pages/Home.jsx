@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom';
 import WorldRoutes from '../components/WorldRoutes.jsx';
+import PriceStrip from '../components/PriceStrip.jsx';
+import HomePrices from '../components/HomePrices.jsx';
 import HomeNews from '../components/HomeNews.jsx';
 import { site, home, pillars, verticals, process, regions, img } from '../content.js';
 
@@ -49,6 +51,9 @@ export default function Home() {
         </div>
       </section>
 
+      {/* LIVE PRICE STRIP */}
+      <PriceStrip />
+
       {/* 3. COMPANY PROFILE */}
       <section className="section">
         <div className="container split">
@@ -94,6 +99,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* MARKET PRICES */}
+      <HomePrices />
 
       {/* 5. SUPPLY CHAIN */}
       <section className="section navy">

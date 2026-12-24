@@ -10,7 +10,10 @@ const links = [
   { to: '/global-network', label: 'Global Network' },
   { to: '/sourcing-supply', label: 'Sourcing & Supply' },
   { to: '/partners', label: 'Partners' },
-  { to: '/news', label: 'News' },
+  {
+    to: '/market-prices', label: 'Markets',
+    menu: [{ to: '/market-prices', label: 'Market Prices' }, { to: '/news', label: 'News' }],
+  },
 ];
 
 const Chevron = () => (
@@ -65,6 +68,16 @@ export default function Navbar() {
                   {verticals.map((v) => (
                     <Link key={v.id} to={'/commodities#' + v.id}>{v.title}</Link>
                   ))}
+                </div>
+              </div>
+            ) : l.menu ? (
+              // Markets: prices aur news
+              <div className="nav-drop" key={l.to}>
+                <Link to={l.to} className={l.menu.some((m) => m.to === pathname) ? 'active' : ''}>
+                  {l.label} <Chevron />
+                </Link>
+                <div className="drop-menu keep">
+                  {l.menu.map((m) => <Link key={m.to} to={m.to}>{m.label}</Link>)}
                 </div>
               </div>
             ) : (

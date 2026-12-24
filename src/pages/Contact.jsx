@@ -1,10 +1,15 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import PageHeader from '../components/PageHeader.jsx';
 import { site, verticals, contact, img } from '../content.js';
 
 export default function Contact() {
   // Form ki halat: 'idle' | 'sending' | 'sent' | 'error'
   const [status, setStatus] = useState('idle');
+  // Market Prices ke "Get a Quote" se aaye toh commodity pehle se chuni hogi
+  const [params] = useSearchParams();
+  const asked = params.get('commodity');
+  const commodity = verticals.some((v) => v.products.includes(asked)) ? asked : '';
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -106,7 +111,7 @@ export default function Contact() {
             <div className="form-row">
               <label>
                 Commodity *
-                <select name="commodity" required defaultValue="">
+                <select name="commodity" required defaultValue={commodity}>
                   <option value="" disabled>Select…</option>
                   {verticals.map((v) => (
                     <optgroup key={v.id} label={v.title}>

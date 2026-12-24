@@ -9,6 +9,7 @@ import Products from './pages/Products.jsx';
 import GlobalNetwork from './pages/GlobalNetwork.jsx';
 import SourcingSupply from './pages/SourcingSupply.jsx';
 import Partners from './pages/Partners.jsx';
+import MarketPrices from './pages/MarketPrices.jsx';
 import News from './pages/News.jsx';
 import Contact from './pages/Contact.jsx';
 
@@ -35,6 +36,7 @@ const titles = {
   '/global-network': 'Global Network | WITYZ Global Commodities',
   '/sourcing-supply': 'Sourcing & Supply | WITYZ Global Commodities',
   '/partners': 'Partners | WITYZ Global Commodities',
+  '/market-prices': 'Commodity Market Prices | WITYZ Global Commodities',
   '/news': 'Commodity News | WITYZ Global Commodities',
   '/contact': 'Contact Us | WITYZ Global Commodities',
 };
@@ -61,6 +63,7 @@ export default function App() {
           <Route path="/global-network" element={<GlobalNetwork />} />
           <Route path="/sourcing-supply" element={<SourcingSupply />} />
           <Route path="/partners" element={<Partners />} />
+          <Route path="/market-prices" element={<MarketPrices />} />
           <Route path="/news" element={<News />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
