@@ -1,6 +1,11 @@
 import { Link } from 'react-router-dom';
 import WorldMap from '../components/WorldMap.jsx';
 import PriceStrip from '../components/PriceStrip.jsx';
+import CommodityBelt from '../components/CommodityBelt.jsx';
+import ShipRoute from '../components/ShipRoute.jsx';
+import Assurance from '../components/Assurance.jsx';
+import Industries from '../components/Industries.jsx';
+import Faq from '../components/Faq.jsx';
 import HomeAbout from '../components/HomeAbout.jsx';
 import Showcase from '../components/Showcase.jsx';
 import HomePrices from '../components/HomePrices.jsx';
@@ -45,6 +50,8 @@ export default function Home() {
 
       {/* LIVE PRICE STRIP */}
       <PriceStrip />
+      {/* CHALTI HUI COMMODITIES */}
+      <CommodityBelt />
 
       {/* 3. COMPANY PROFILE */}
       <HomeAbout />
@@ -76,6 +83,7 @@ export default function Home() {
             <h2>From Origin to Destination</h2>
             <p className="muted">An integrated international supply chain managed end-to-end.</p>
           </div>
+          <ShipRoute />
           <div className="process">
             {process.map((s, i) => (
               <div className="step" key={s.title}>
@@ -87,6 +95,12 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* QUALITY, DOCUMENTS, DELIVERY TERMS */}
+      <Assurance />
+
+      {/* INDUSTRIES */}
+      <Industries />
 
       {/* 7. LIVE NEWS */}
       <HomeNews />
@@ -105,6 +119,9 @@ export default function Home() {
           <Link to="/connect" className="btn btn-navy">Apply Now</Link>
         </div>
       </section>
+
+      {/* SAWAAL-JAWAAB */}
+      <Faq />
 
       {/* 8. BUSINESS INQUIRY */}
       <Inquiry

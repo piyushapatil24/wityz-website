@@ -55,8 +55,8 @@ export default function WorldMap({ children }) {
         <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} aria-hidden="true">
           {lines.map((l, i) => (
             <g key={l.d} className={pick === l.region ? 'route on' : 'route'}>
-              <path className="glow" d={l.d} />
-              <path d={l.d} />
+              <path className="glow" d={l.d} pathLength="1" style={{ '--i': i }} />
+              <path d={l.d} pathLength="1" style={{ '--i': i }} />
               <circle className="halo" cx={l.x} cy={l.y} r="13" />
               <circle cx={l.x} cy={l.y} r="5" />
               {!calm && (

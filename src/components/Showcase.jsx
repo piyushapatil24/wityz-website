@@ -1,9 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import CommodityIcon from './CommodityIcon.jsx';
 import { verticals, img, imgSmall } from '../content.js';
-
-const names = verticals.flatMap((v) => v.products.filter((p) => !/^Other/.test(p)).map((name) => ({ name, id: v.id })));
 
 // 8 commodities ki photos: ek-ek karke khud khulti hain, mouse le jaane par wahi khulti hai
 export default function Showcase() {
@@ -24,19 +21,8 @@ export default function Showcase() {
     return () => clearTimeout(t);
   }, [seen, hold, at]);
 
-  const row = (copy) => (
-    <ul key={copy} aria-hidden={copy > 0}>
-      {names.map((n) => (
-        <li key={n.name}>
-          <Link to={'/commodities#' + n.id} tabIndex={copy ? -1 : undefined}><CommodityIcon name={n.name} />{n.name}</Link>
-        </li>
-      ))}
-    </ul>
-  );
-
   return (
-    <>
-      <div className="container">
+    <div className="container">
         <div className="showcase" ref={box} onPointerLeave={() => setHold(false)} onBlur={() => setHold(false)}>
           {verticals.map((v, i) => (
             <Link
@@ -54,10 +40,6 @@ export default function Showcase() {
             </Link>
           ))}
         </div>
-      </div>
-      <div className="names" aria-label="All products">
-        <div className="names-track">{[0, 1].map(row)}</div>
-      </div>
-    </>
+    </div>
   );
 }

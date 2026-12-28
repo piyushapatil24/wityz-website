@@ -10,15 +10,15 @@ const FROM = {
   earth: { opacity: 0.1, translate: '0 130px' },
   grow: { opacity: 0, scale: '0.94', translate: '0 40px' },
 };
-const ONE_BY_ONE = '.pillar, .step, .product-card, .hub-card, .region-card, .vm-card, .value, .timeline-item, .industry, .incoterm, .contact-item, .news-grid > *, .news-rows > *, .partner-grid > *';
+const ONE_BY_ONE = '.pillar, .step, .indus li, .terms dl > div, .faq-list > *, .product-card, .hub-card, .region-card, .vm-card, .value, .timeline-item, .industry, .incoterm, .contact-item, .news-grid > *, .news-rows > *, .partner-grid > *';
 const RULES = [
   ['.inq-earth', 'earth'],
   ['.split-img, .commodity-img, .habout-photo', 'photo'],
-  ['.board, .showcase, .ptable', 'grow'],
-  ['.split > *:not(.split-img):first-child, .habout-text', 'left'],
+  ['.board, .showcase, .ptable, .scan', 'grow'],
+  ['.split > *:not(.split-img):first-child', 'left'],
   ['.split > *:not(.split-img)', 'right'],
   [ONE_BY_ONE, 'up'],
-  ['.section-head, .news-head, .habout-facts, .inq-text, .connect-band .container > *, .contact-card, .inquiry-form, .center-actions, .check-list, .product-list, .policy > section, .footer-grid > *', 'up'],
+  ['.section-head, .news-head, .assure-text, .faq-head, .habout-facts, .inq-text, .connect-band .container > *, .contact-card, .inquiry-form, .center-actions, .check-list, .product-list, .policy > section, .footer-grid > *', 'up'],
 ];
 const ALL = RULES.map(([q]) => q).join(', ');
 

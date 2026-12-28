@@ -21,8 +21,28 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+    <!-- Opening: homepage khulte hi pehle logo (src/intro.js isse aage chalata hai) -->
+    <script>
+      if (location.pathname === '/' && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('intro'); window.introStart = performance.now() }
+    </script>
+    <style>
+      #intro { display: none; position: fixed; inset: 0; z-index: 999; place-items: center; animation: intro-off 0s 8s forwards; }
+      #intro::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse min(70vw, 640px) 300px at center, rgba(6, 19, 39, 0.95) 25%, rgba(6, 19, 39, 0.5) 100%); transition: opacity 0.8s; }
+      .intro-fly #intro::before { opacity: 0; }
+      html.intro { background: #081a33; }
+      .intro #intro, .intro-fly #intro { display: grid; }
+      .intro { overflow: hidden; }
+      #intro div { position: relative; width: min(74vw, 520px); }
+      #intro img { display: block; width: 100%; height: auto; transform-origin: 0 0; animation: intro-logo 1.3s 0.15s cubic-bezier(0.5, 0, 0.2, 1) backwards; }
+      #intro div::after { content: ''; position: absolute; left: 0; right: 0; bottom: -34px; height: 2px; background: #e3c57e; animation: intro-line 1.7s 0.2s cubic-bezier(0.5, 0, 0.2, 1) backwards; transition: opacity 0.2s; }
+      .intro-fly #intro div::after { opacity: 0; }
+      @keyframes intro-logo { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+      @keyframes intro-line { from { transform: scaleX(0); } }
+      @keyframes intro-off { to { visibility: hidden; } }
+    </style>
   </head>
   <body>
+    <div id="intro" aria-hidden="true"><div><img src="/images/logo-white.webp" width="800" height="263" alt="" /></div></div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

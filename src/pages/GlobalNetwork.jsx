@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import PageHeader from '../components/PageHeader.jsx';
+import ShipRoute from '../components/ShipRoute.jsx';
 import Inquiry from '../components/Inquiry.jsx';
 import { network, img } from '../content.js';
 
@@ -9,7 +10,7 @@ export default function GlobalNetwork() {
       <PageHeader
         eyebrow="Global Network"
         title="Connecting Markets Across the World"
-        text="From our Dubai headquarters, we link producers and buyers across six major trade regions."
+        text="From our Dubai headquarters, we link producers and buyers across major trade regions."
         image={img('hero')}
       />
 
@@ -62,6 +63,7 @@ export default function GlobalNetwork() {
             <p className="eyebrow">Our Network</p>
             <h2>Built on Strong Relationships</h2>
           </div>
+          <ShipRoute />
           <div className="process">
             {network.capabilities.map((c, i) => (
               <div className="step" key={c.title}>

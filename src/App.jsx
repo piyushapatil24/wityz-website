@@ -16,6 +16,7 @@ import News from './pages/News.jsx';
 import Contact from './pages/Contact.jsx';
 import PrivacyPolicy from './pages/PrivacyPolicy.jsx';
 import { pages } from './pages.js';
+import { playIntro } from './intro.js';
 
 // Galat link khulne par yeh page dikhega
 function NotFound() {
@@ -33,6 +34,8 @@ function NotFound() {
 
 export default function App() {
   const { pathname, hash } = useLocation();
+
+  useEffect(playIntro, []);
 
   useEffect(() => {
     // Tab ka title badlo

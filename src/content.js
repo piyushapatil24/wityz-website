@@ -392,7 +392,7 @@ export const partners = {
     title: 'For Suppliers',
     text: 'Producers, refiners, mines, mills and manufacturers looking to reach new international markets.',
     benefits: [
-      'Access to buyers across six trade regions',
+      'Access to buyers across our trade regions',
       'Professional, transparent contracting',
       'Secure trade-finance instruments',
       'Logistics and documentation support',
@@ -416,3 +416,13 @@ export const partners = {
     { title: 'Start Trading', text: 'Receive offers or orders and begin a long-term partnership.' },
   ],
 };
+
+// ===== HOMEPAGE: SAWAAL-JAWAAB =====
+// Payment ya delivery terms badlo toh upar sourcing mein bhi badalna
+export const faq = [
+  { q: 'What should I send to get a quotation?', a: 'Tell us the product and specification, the quantity, the destination port or city, and when you need it. If you prefer certain delivery or payment terms, mention those too.' },
+  { q: 'Which delivery terms do you work with?', a: 'We commonly work on FOB, CFR, CIF and DAP. The final term is agreed in each contract.' },
+  { q: 'How are payments handled?', a: 'By Letter of Credit (LC), Documentary Collection or Telegraphic Transfer (TT), as agreed per contract.' },
+  { q: 'How is quality checked?', a: 'Independent surveyors verify quality and quantity at the loading port. You receive certificates of origin, quality and quantity with the shipping documents.' },
+  { q: 'How do I become a supplier?', a: 'Send us your company details and what you supply. We complete a KYC check, understand your offer in detail and then begin trading.' },
+];
