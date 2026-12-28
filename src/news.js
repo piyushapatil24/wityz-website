@@ -24,11 +24,11 @@ export function timeAgo(date) {
   return new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
-// Har category ki sabse nayi news pehle, taaki homepage par sab topics dikhein
+// Topics baari-baari se: pehle har category ki sabse nayi news, phir har ek ki doosri...
 export function pickMixed(items, n) {
-  const seen = new Set();
-  const first = items.filter((i) => !seen.has(i.cat) && seen.add(i.cat));
-  return [...first, ...items.filter((i) => !first.includes(i))].slice(0, n);
+  const groups = Object.values(items.reduce((g, i) => { (g[i.cat] ??= []).push(i); return g; }, {}));
+  const most = Math.max(0, ...groups.map((g) => g.length));
+  return Array.from({ length: most }, (_, r) => groups.map((g) => g[r]).filter(Boolean)).flat().slice(0, n);
 }
 
 // news.json padhta hai. status: loading / ready / error

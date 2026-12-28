@@ -1,6 +1,6 @@
 import { newsCats, newsImg, timeAgo } from '../news.js';
 
-// variant: 'big' (photo ke upar text), 'row' (chhoti photo side mein), 'card' (sirf text)
+// variant: 'big' (photo ke upar text), 'card' (sirf text)
 export default function NewsCard({ item, variant = 'card' }) {
   return (
     <a className={'news-' + variant} href={item.link} target="_blank" rel="noopener noreferrer">
