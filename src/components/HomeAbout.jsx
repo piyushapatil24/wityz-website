@@ -15,7 +15,6 @@ const SLIDES = [['about', 'Based in Dubai'], ['hero', 'Shipping worldwide'], ['m
 function Slides() {
   const [at, setAt] = useState(0);
   useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const t = setInterval(() => setAt((n) => (n + 1) % SLIDES.length), 5000);
     return () => clearInterval(t);
   }, []);
@@ -36,7 +35,6 @@ function Count({ to }) {
   const [n, setN] = useState(to);
   const el = useRef(null);
   useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let frame;
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;

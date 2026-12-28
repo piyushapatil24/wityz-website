@@ -33,7 +33,6 @@ function Rolling({ to }) {
   useEffect(() => {
     const from = now.current;
     if (from === to) return;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { now.current = to; setN(to); return; }
     const start = performance.now();
     let frame;
     const step = (t) => {
@@ -67,7 +66,7 @@ export default function HomePrices() {
     return () => io.disconnect();
   }, [ready]);
 
-  const auto = near && !hold && !picked && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const auto = near && !hold && !picked;
   useEffect(() => {
     if (!auto || !ready) return;
     const t = setTimeout(() => setName(SHOW[(SHOW.indexOf(name) + 1) % SHOW.length]), STAY);

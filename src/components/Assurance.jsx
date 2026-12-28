@@ -11,7 +11,6 @@ export default function Assurance() {
   const [seen, setSeen] = useState(false);
   const [on, setOn] = useState(false);
   const [step, setStep] = useState(0);
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => { setOn(e.isIntersecting); if (e.isIntersecting) setSeen(true); }, { threshold: 0.25 });
@@ -19,12 +18,11 @@ export default function Assurance() {
     return () => io.disconnect();
   }, []);
   useEffect(() => {
-    if (!on || calm) return;
+    if (!on) return;
     const last = SPOTS.length + 1;
     const t = setTimeout(() => setStep(step === last ? 0 : step + 1), step === last ? 3200 : 1000);
     return () => clearTimeout(t);
-  }, [on, calm, step]);
-  const done = calm ? SPOTS.length : step;
+  }, [on, step]);
 
   return (
     <section className={seen ? 'section assure seen' : 'section assure'} ref={box}>
@@ -45,9 +43,9 @@ export default function Assurance() {
           </div>
           <div className="scan" aria-hidden="true">
             <img src={img('bulk')} srcSet={`${imgSmall('bulk')} 800w, ${img('bulk')} 1600w`} sizes="(max-width: 900px) 130vw, 860px" alt="" loading="lazy" />
-            {!calm && <span className={step ? 'scan-beam go' : 'scan-beam'} style={{ '--x': Math.min(step / (SPOTS.length + 1), 1) }} />}
+            <span className={step ? 'scan-beam go' : 'scan-beam'} style={{ '--x': Math.min(step / (SPOTS.length + 1), 1) }} />
             {SPOTS.map(([name, left, top], i) => (
-              <span key={name} className={i < done ? 'scan-spot ok' : 'scan-spot'} style={{ left: left + '%', top: top + '%' }}>
+              <span key={name} className={i < step ? 'scan-spot ok' : 'scan-spot'} style={{ left: left + '%', top: top + '%' }}>
                 <svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500" pathLength="1" /></svg>{name}
               </span>
             ))}

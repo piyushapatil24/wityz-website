@@ -34,7 +34,6 @@ export default function WorldMap({ children }) {
   const [kept, setKept] = useState(null); // click kiya hua region
   const [over, setOver] = useState(null); // jis par mouse hai
   const [ready, setReady] = useState(false);
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pick = over ?? kept;
 
   // Gold wali photos page khulne ke baad load hoti hain
@@ -59,12 +58,10 @@ export default function WorldMap({ children }) {
               <path d={l.d} pathLength="1" style={{ '--i': i }} />
               <circle className="halo" cx={l.x} cy={l.y} r="13" />
               <circle cx={l.x} cy={l.y} r="5" />
-              {!calm && (
-                <circle className="cargo" r="4.5" opacity="0">
-                  <set attributeName="opacity" to="1" begin="0.1s" />
-                  <animateMotion dur={`${6 + i * 0.7}s`} repeatCount="indefinite" path={l.d} />
-                </circle>
-              )}
+              <circle className="cargo" r="4.5" opacity="0">
+                <set attributeName="opacity" to="1" begin="0.1s" />
+                <animateMotion dur={`${6 + i * 0.7}s`} repeatCount="indefinite" path={l.d} />
+              </circle>
             </g>
           ))}
           <path className="lead" d={`M${HUB}v120`} />

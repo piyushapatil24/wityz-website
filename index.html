@@ -23,7 +23,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet" />
     <!-- Opening: homepage khulte hi pehle logo (src/intro.js isse aage chalata hai) -->
     <script>
-      if (location.pathname === '/' && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('intro'); window.introStart = performance.now() }
+      if (location.pathname === '/' && !location.hash) { document.documentElement.classList.add('intro'); window.introStart = performance.now() }
     </script>
     <style>
       #intro { display: none; position: fixed; inset: 0; z-index: 999; place-items: center; animation: intro-off 0s 8s forwards; }
@@ -36,6 +36,8 @@
       #intro img { display: block; width: 100%; height: auto; transform-origin: 0 0; animation: intro-logo 1.3s 0.15s cubic-bezier(0.5, 0, 0.2, 1) backwards; }
       #intro div::after { content: ''; position: absolute; left: 0; right: 0; bottom: -34px; height: 2px; background: #e3c57e; animation: intro-line 1.7s 0.2s cubic-bezier(0.5, 0, 0.2, 1) backwards; transition: opacity 0.2s; }
       .intro-fly #intro div::after { opacity: 0; }
+      @media (prefers-reduced-motion: reduce) { #intro img { animation-name: intro-fade; } #intro div::after { animation: none; } .intro-fly #intro img { opacity: 0; transition: opacity 0.6s; } }
+      @keyframes intro-fade { from { opacity: 0; } }
       @keyframes intro-logo { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
       @keyframes intro-line { from { transform: scaleX(0); } }
       @keyframes intro-off { to { visibility: hidden; } }

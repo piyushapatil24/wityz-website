@@ -684,7 +684,7 @@ p { margin: 0 0 1em; }
 .strip-label small { font-size: 0.8rem; font-weight: 500; }
 .strip-view { flex: 1; min-width: 0; overflow: hidden; }
 .strip-track { display: flex; width: max-content; height: 100%; animation: strip 70s linear infinite; }
-.strip-view:hover .strip-track { animation-play-state: paused; }
+@media (hover: hover) { .strip-view:hover .strip-track { animation-play-state: paused; } }
 .strip ul { display: flex; align-items: center; list-style: none; margin: 0; padding: 0; }
 .strip li { display: flex; align-items: center; gap: 9px; padding: 0 24px; white-space: nowrap; }
 .strip b { font-variant-numeric: tabular-nums; }
@@ -693,10 +693,6 @@ p { margin: 0 0 1em; }
 .strip .chg.flat { color: #fff; }
 .strip .cicon { color: var(--gold-light); border-color: rgba(227, 197, 126, 0.45); background: none; width: 32px; height: 32px; }
 @keyframes strip { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) {
-  .strip-track { animation: none; }
-  .strip-view { overflow-x: auto; }
-}
 .cicon { flex: none; display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid #e2cf9f; background: #fdf9ef; color: #86661f; }
 .cicon svg { width: 22px; height: 22px; }
 .ptable-name .cicon { margin-right: 12px; vertical-align: middle; }
@@ -1011,10 +1007,7 @@ main { overflow-x: clip; }
 .page-header-photo { position: absolute; inset: 0; background: center / cover no-repeat; }
 .btn-gold { position: relative; overflow: hidden; }
 .pillar { position: relative; }
-@media (prefers-reduced-motion: reduce) { .belt { overflow-x: auto; } }
 @media (prefers-reduced-motion: no-preference) {
-  .belt-track { animation: strip 95s linear infinite reverse; }
-  .belt:hover .belt-track, .belt:focus-within .belt-track { animation-play-state: paused; }
   .ship-run { animation: sail 17s linear infinite; }
   .ship-run svg { animation: bob 2.6s ease-in-out infinite alternate; transform-origin: 50% 100%; }
   .page-header-photo { animation: drift 16s ease-in-out infinite alternate; }
@@ -1162,3 +1155,28 @@ main { overflow-x: clip; }
 @media (max-width: 640px) { .scan-spot { padding: 6px 12px 6px 7px; gap: 7px; font-size: 0.86rem; } .scan-spot svg { width: 21px; height: 21px; } }
 .habout-photo { z-index: 0; }
 .habout .container { z-index: 1; }
+
+/* Chalti line: mouse ya keyboard se rukti hai, phone par touch se nahi */
+.belt-track { animation: strip 95s linear infinite reverse; }
+.belt:has(:focus-visible) .belt-track { animation-play-state: paused; }
+@media (hover: hover) { .belt:hover .belt-track { animation-play-state: paused; } }
+
+/* Phone par map ke chalte dots bade */
+@media (max-width: 900px) { .cargo { r: 9px; } }
+
+/* Phone "animation kam karo" bole (battery saver mein bhi hota hai): halka version, sirf fade aur dheemi line */
+@media (prefers-reduced-motion: reduce) {
+  .strip-track { animation-duration: 110s; }
+  .belt-track { animation-duration: 140s; }
+  .wmap-text > *, .wmap-map, .wmap-list, .page-header-content > *, .board-photo, .slide.on { animation: soft-in 1s backwards; }
+  .wmap-text > :nth-child(2) { animation-delay: 0.2s; }
+  .wmap-text > :nth-child(3) { animation-delay: 0.4s; }
+  .ring, .pchart-dot.live::after { animation: soft-pulse 2.4s ease-in-out infinite alternate; }
+  .pchart-dot.live::after { content: ''; position: absolute; inset: -7px; border-radius: 50%; border: 2px solid #f0cd72; }
+  .board.auto [aria-pressed='true']::after { content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; background: #f0cd72; transform-origin: 0 50%; animation: fill 6s linear both; }
+  .ship-run { animation: sail 26s linear infinite; }
+  .scan-beam { display: none; }
+  .scan-spot { scale: 1; }
+}
+@keyframes soft-in { from { opacity: 0; } }
+@keyframes soft-pulse { from { opacity: 0.15; } }

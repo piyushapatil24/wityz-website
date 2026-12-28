@@ -26,7 +26,7 @@ export default function Reveal() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches; // phone "kam animation" bole toh sirf fade
     const root = document.getElementById('root');
     const waiting = new Map();
     const done = new WeakSet();
@@ -49,7 +49,7 @@ export default function Reveal() {
         const kind = RULES.find(([q]) => el.matches(q))[1];
         const place = el.matches(ONE_BY_ONE) ? [...el.parentElement.children].indexOf(el) % 4 : 0;
         const to = kind === 'photo' ? { opacity: 1, clipPath: 'inset(0 -20px -20px 0)' } : {};
-        const run = el.animate([FROM[kind], to], {
+        const run = el.animate(calm ? [{ opacity: 0 }, {}] : [FROM[kind], to], {
           duration: { earth: 1500, photo: 1100 }[kind] ?? 800, delay: place * 110, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)', fill: 'backwards',
         });
         run.pause();
