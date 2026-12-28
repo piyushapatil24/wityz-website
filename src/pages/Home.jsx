@@ -57,20 +57,7 @@ export default function Home() {
       <HomeAbout />
 
       {/* 4. 8 BUSINESS VERTICALS */}
-      <section className="section alt trade">
-        <div className="container">
-          <div className="section-head">
-            <p className="eyebrow dark">What We Trade</p>
-            <h2>Our Business Verticals</h2>
-            <p className="muted">
-              Eight specialised divisions supplying the essential commodities that power industry,
-              feed populations and build infrastructure worldwide.
-            </p>
-          </div>
-
-        </div>
-        <Showcase />
-      </section>
+      <Showcase />
 
       {/* MARKET PRICES */}
       <HomePrices />

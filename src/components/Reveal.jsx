@@ -14,7 +14,7 @@ const ONE_BY_ONE = '.pillar, .step, .indus li, .terms dl > div, .faq-list > *, .
 const RULES = [
   ['.inq-earth', 'earth'],
   ['.split-img, .commodity-img, .habout-photo', 'photo'],
-  ['.board, .showcase, .ptable, .scan', 'grow'],
+  ['.board, .ptable, .scan', 'grow'],
   ['.split > *:not(.split-img):first-child', 'left'],
   ['.split > *:not(.split-img)', 'right'],
   [ONE_BY_ONE, 'up'],
