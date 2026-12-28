@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import PageHeader from '../components/PageHeader.jsx';
+import Inquiry from '../components/Inquiry.jsx';
 import { verticals, img } from '../content.js';
 
 export default function Commodities() {
@@ -65,21 +66,13 @@ export default function Commodities() {
       ))}
 
       {/* Last mein CTA */}
-      <section className="section">
-        <div className="container">
-          <div className="cta">
-            <p className="eyebrow">Can&rsquo;t find what you need?</p>
-            <h2>We source on request</h2>
-            <p>
-              Tell us the commodity, specification, quantity and destination — our team will
-              find the right source for you.
-            </p>
-            <div className="actions">
-              <Link to="/contact" className="btn btn-gold">Send an Inquiry</Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Inquiry
+        label={<>Can&rsquo;t find what you need?</>}
+        title="We source on request"
+        text="Tell us the commodity, specification, quantity and destination — our team will find the right source for you."
+      >
+        <Link to="/contact" className="btn btn-gold">Send an Inquiry</Link>
+      </Inquiry>
     </>
   );
 }

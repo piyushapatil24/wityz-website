@@ -48,7 +48,8 @@ export default function PriceChart({ item }) {
           </span>
         ))}
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <path d={`${path}L100 100L0 100Z`} fill="#e3c57e" opacity="0.12" />
+          <linearGradient id="pfill" x2="0" y2="1"><stop stopColor="#e3c57e" stopOpacity="0.38" /><stop offset="1" stopColor="#e3c57e" stopOpacity="0" /></linearGradient>
+          <path d={`${path}L100 100L0 100Z`} fill="url(#pfill)" />
           <path d={path} fill="none" stroke="#e3c57e" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
         </svg>
         {at !== null && <span className="pchart-hair" style={{ left: x(i) + '%' }} />}

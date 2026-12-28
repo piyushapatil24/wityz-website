@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import PageHeader from '../components/PageHeader.jsx';
 import NewsCard from '../components/NewsCard.jsx';
-import { newsCats, timeAgo, useNews } from '../news.js';
+import { newsCats, useNews } from '../news.js';
 import { img } from '../content.js';
 
 const STEP = 11; // 1 badi + 10 chhoti news
 
 export default function News() {
-  const { status, items, updated } = useNews();
+  const { status, items } = useNews();
   const [cat, setCat] = useState('all');
   const [show, setShow] = useState(STEP);
 
@@ -38,7 +38,6 @@ export default function News() {
                     <button key={c} aria-pressed={cat === c} onClick={() => choose(c)}>{newsCats[c]}</button>
                   ))}
                 </div>
-                <p className="news-live"><i /> Updated {timeAgo(updated).toLowerCase()}</p>
               </div>
               <div className="news-grid">
                 {list.slice(0, show).map((n, i) => (

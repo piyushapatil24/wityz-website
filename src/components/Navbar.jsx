@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { verticals } from '../content.js';
+import { verticals, img } from '../content.js';
 
 const links = [
   { to: '/', label: 'Home' },
@@ -36,23 +36,7 @@ export default function Navbar() {
     <header className="nav">
       <div className="container nav-inner">
         <Link to="/" className="brand" aria-label="WITYZ Global Commodities — Home">
-          {/* Gold logo icon */}
-          <svg className="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
-            <defs>
-              <linearGradient id="wityzGold" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stopColor="#f8e2a0" />
-                <stop offset="0.55" stopColor="#d6ad55" />
-                <stop offset="1" stopColor="#a8792a" />
-              </linearGradient>
-            </defs>
-            <circle cx="24" cy="24" r="21" fill="url(#wityzGold)" />
-            <path d="M1 19c13-9 33-10 46-3l1 4c-15-6-34-5-47 4z" fill="#0b1f3a" />
-            <path d="M1 30c13-8 32-9 46-3v4c-15-6-33-5-46 3z" fill="#0b1f3a" />
-          </svg>
-          <span className="logo">
-            <span className="logo-main">WITYZ</span>
-            <span className="logo-sub">GLOBAL COMMODITIES</span>
-          </span>
+          <img src={img('logo-white')} width="800" height="263" alt="" />
         </Link>
 
         <button className="menu-btn" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>

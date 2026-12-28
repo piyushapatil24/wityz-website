@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import PageHeader from '../components/PageHeader.jsx';
+import Inquiry from '../components/Inquiry.jsx';
 import { partners, img } from '../content.js';
 
 // Buyer aur Supplier — dono cards ek hi design se banenge
@@ -75,18 +76,13 @@ export default function Partners() {
       </section>
 
       {/* 4. CTA */}
-      <section className="section">
-        <div className="container">
-          <div className="cta">
-            <p className="eyebrow">Let&rsquo;s Work Together</p>
-            <h2>Ready to partner with WITYZ?</h2>
-            <p>Tell us about your company and what you buy or supply — our team will reach out.</p>
-            <div className="actions">
-              <Link to="/contact" className="btn btn-gold">Contact Our Team</Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Inquiry
+        label={<>Let&rsquo;s Work Together</>}
+        title="Ready to partner with WITYZ?"
+        text="Tell us about your company and what you buy or supply — our team will reach out."
+      >
+        <Link to="/contact" className="btn btn-gold">Contact Our Team</Link>
+      </Inquiry>
     </>
   );
 }

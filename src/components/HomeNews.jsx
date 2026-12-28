@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom';
 import NewsCard from './NewsCard.jsx';
-import { pickMixed, timeAgo, useNews } from '../news.js';
+import { pickMixed, useNews } from '../news.js';
 
 // Homepage ka news section: 1 badi news + 4 chhoti
 export default function HomeNews() {
-  const { items, updated } = useNews();
+  const { items } = useNews();
   if (!items.length) return null; // news na mile toh section chhup jata hai
   const [top, ...rest] = pickMixed(items, 5);
 
@@ -15,7 +15,6 @@ export default function HomeNews() {
           <div>
             <p className="eyebrow dark">Market Updates</p>
             <h2>Latest Commodity News</h2>
-            <p className="news-live"><i /> Updated {timeAgo(updated).toLowerCase()}</p>
           </div>
           <Link to="/news" className="btn btn-navy">View All News</Link>
         </div>

@@ -1,39 +1,30 @@
 import { Link } from 'react-router-dom';
-import WorldRoutes from '../components/WorldRoutes.jsx';
+import WorldMap from '../components/WorldMap.jsx';
 import PriceStrip from '../components/PriceStrip.jsx';
+import HomeAbout from '../components/HomeAbout.jsx';
+import Showcase from '../components/Showcase.jsx';
 import HomePrices from '../components/HomePrices.jsx';
-import RegionMap from '../components/RegionMap.jsx';
 import HomeNews from '../components/HomeNews.jsx';
-import { site, home, pillars, verticals, process, img } from '../content.js';
+import Inquiry from '../components/Inquiry.jsx';
+import { site, home, pillars, process } from '../content.js';
 
 export default function Home() {
   return (
     <>
-      {/* 1. HERO — ship photo + animated world map */}
-      <section className="hero" style={{ backgroundImage: `url('${img('hero')}')` }}>
-        <div className="hero-overlay" />
-        <WorldRoutes />
-        <div className="container hero-content">
-          <p className="eyebrow hero-eyebrow">
-            Trade <i>•</i> Supply <i>•</i> Partner <i>•</i> Grow
-          </p>
-          <span className="hero-line" />
-          <h1>
-            {home.heroTitle} <span>{home.heroHighlight}</span>
-          </h1>
-          <p className="lead">{home.heroText}</p>
-          <div className="actions">
-            <Link to="/commodities" className="btn btn-gold btn-icon">
-              Explore Commodities <span aria-hidden="true">→</span>
-            </Link>
-            <Link to="/contact" className="btn btn-outline-light btn-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-                <path d="M4 5h16v11H9l-5 4z" strokeLinejoin="round" />
-                <path d="M8 9.5h8M8 12.5h5" strokeLinecap="round" />
-              </svg>
-              Business Inquiry
-            </Link>
-          </div>
+      {/* 1. HERO: heading aur world map */}
+      <section className="first">
+        <div className="container">
+          <WorldMap>
+            <h1>{home.heroTitle} <span>{home.heroHighlight}</span></h1>
+            <p>{home.heroText}</p>
+            <div className="actions">
+              <Link to="/commodities" className="btn btn-gold">Explore Commodities</Link>
+              <Link to="/contact" className="btn btn-outline-light">Business Inquiry</Link>
+            </div>
+          </WorldMap>
+        </div>
+        <div className="horizon">
+          <img src="/images/horizon.webp" srcSet="/images/horizon-sm.webp 1300w, /images/horizon.webp 2400w" sizes="(max-width: 760px) 220vw, 100vw" width="2400" height="640" alt="" />
         </div>
       </section>
 
@@ -56,22 +47,10 @@ export default function Home() {
       <PriceStrip />
 
       {/* 3. COMPANY PROFILE */}
-      <section className="section">
-        <div className="container split">
-          <div>
-            <p className="eyebrow dark">About {site.short}</p>
-            <h2>{home.aboutTitle}</h2>
-            {home.aboutText.map((t, i) => (
-              <p className="muted" key={i}>{t}</p>
-            ))}
-            <Link to="/about" className="btn btn-navy">Company Profile</Link>
-          </div>
-          <div className="split-img" style={{ backgroundImage: `url('${img('about')}')` }} />
-        </div>
-      </section>
+      <HomeAbout />
 
       {/* 4. 8 BUSINESS VERTICALS */}
-      <section className="section alt">
+      <section className="section alt trade">
         <div className="container">
           <div className="section-head">
             <p className="eyebrow dark">What We Trade</p>
@@ -82,23 +61,8 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="verticals">
-            {verticals.map((v) => (
-              <Link to={'/commodities#' + v.id} className="vcard" key={v.id}>
-                <div className="vcard-img" style={{ backgroundImage: `url('${v.image}')` }}>
-                  <span className="vcard-no">{String(v.no).padStart(2, '0')}</span>
-                </div>
-                <div className="vcard-body">
-                  <h3>{v.title}</h3>
-                  <p className="vcard-tag">{v.tagline}</p>
-                  <ul className="chips">
-                    {v.products.map((p) => <li key={p}>{p}</li>)}
-                  </ul>
-                </div>
-              </Link>
-            ))}
-          </div>
         </div>
+        <Showcase />
       </section>
 
       {/* MARKET PRICES */}
@@ -124,20 +88,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 6. GLOBAL NETWORK */}
-      <section className="section navy rmap-section">
-        <div className="container">
-          <div className="section-head">
-            <p className="eyebrow">Global Network</p>
-            <h2>Connecting Markets Worldwide</h2>
-            <p className="muted">
-              Strategically headquartered in Dubai, we serve buyers and suppliers across major trade regions.
-            </p>
-          </div>
-          <RegionMap />
-        </div>
-      </section>
-
       {/* 7. LIVE NEWS */}
       <HomeNews />
 
@@ -157,22 +107,14 @@ export default function Home() {
       </section>
 
       {/* 8. BUSINESS INQUIRY */}
-      <section className="section">
-        <div className="container">
-          <div className="cta">
-            <p className="eyebrow">Business Inquiry</p>
-            <h2>Looking to buy or supply commodities?</h2>
-            <p>
-              Share your requirement — product, quantity, destination — and our trading desk
-              will respond promptly.
-            </p>
-            <div className="actions">
-              <Link to="/contact" className="btn btn-gold">Send an Inquiry</Link>
-              <a href={'mailto:' + site.email} className="btn btn-outline-light">{site.email}</a>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Inquiry
+        label="Business Inquiry"
+        title="Looking to buy or supply commodities?"
+        text="Share your requirement — product, quantity, destination — and our trading desk will respond promptly."
+      >
+        <Link to="/contact" className="btn btn-gold">Send an Inquiry</Link>
+        <a href={'mailto:' + site.email} className="btn btn-outline-light">{site.email}</a>
+      </Inquiry>
     </>
   );
 }

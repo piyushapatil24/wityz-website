@@ -13,8 +13,8 @@ const art = {
 };
 
 const rules = [
-  [/Crude/, 'oil'], [/Gas|LNG/, 'gas'], [/Coal/, 'coal'], [/Iron/, 'ore'], [/Gold|Silver/, 'bars'],
-  [/Copper|Alumin|Zinc|Nickel/, 'coil'], [/Wheat|Corn|Rice/, 'grain'], [/Sugar/, 'cubes'], [/Soybeans/, 'beans'], [/Oil/, 'oil'],
+  [/Crude/, 'oil'], [/Gas|LNG|LPG/, 'gas'], [/Coal/, 'coal'], [/Iron|Raw Materials/, 'ore'], [/Gold|Silver/, 'bars'],
+  [/Copper|Alumin|Zinc|Nickel|Steel/, 'coil'], [/Wheat|Corn|Rice|Grain|Agri/, 'grain'], [/Sugar|Cement/, 'cubes'], [/Soybeans/, 'beans'], [/Oil|Petro|Bitumen/, 'oil'],
 ];
 
 export default function CommodityIcon({ name }) {

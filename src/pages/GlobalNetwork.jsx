@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import PageHeader from '../components/PageHeader.jsx';
+import Inquiry from '../components/Inquiry.jsx';
 import { network, img } from '../content.js';
 
 export default function GlobalNetwork() {
@@ -74,21 +75,14 @@ export default function GlobalNetwork() {
       </section>
 
       {/* 4. CTA */}
-      <section className="section">
-        <div className="container">
-          <div className="cta">
-            <p className="eyebrow">Expand Your Reach</p>
-            <h2>Trade with WITYZ, wherever you are</h2>
-            <p>
-              Whether you are sourcing for a new market or looking for buyers abroad, our network is ready to help.
-            </p>
-            <div className="actions">
-              <Link to="/contact" className="btn btn-gold">Connect With Us</Link>
-              <Link to="/commodities" className="btn btn-outline-light">View Commodities</Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Inquiry
+        label="Expand Your Reach"
+        title="Trade with WITYZ, wherever you are"
+        text="Whether you are sourcing for a new market or looking for buyers abroad, our network is ready to help."
+      >
+        <Link to="/contact" className="btn btn-gold">Connect With Us</Link>
+        <Link to="/commodities" className="btn btn-outline-light">View Commodities</Link>
+      </Inquiry>
     </>
   );
 }

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import PageHeader from '../components/PageHeader.jsx';
+import Inquiry from '../components/Inquiry.jsx';
 import { sourcing, img } from '../content.js';
 
 export default function SourcingSupply() {
@@ -90,19 +91,14 @@ export default function SourcingSupply() {
       </section>
 
       {/* 5. CTA */}
-      <section className="section">
-        <div className="container">
-          <div className="cta">
-            <p className="eyebrow">Start Sourcing</p>
-            <h2>Have a requirement? Let&rsquo;s source it.</h2>
-            <p>Share your product, specification, quantity and destination port — we&rsquo;ll get back with an offer.</p>
-            <div className="actions">
-              <Link to="/contact" className="btn btn-gold">Request a Quote</Link>
-              <Link to="/products" className="btn btn-outline-light">View Products</Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Inquiry
+        label="Start Sourcing"
+        title={<>Have a requirement? Let&rsquo;s source it.</>}
+        text={<>Share your product, specification, quantity and destination port — we&rsquo;ll get back with an offer.</>}
+      >
+        <Link to="/contact" className="btn btn-gold">Request a Quote</Link>
+        <Link to="/products" className="btn btn-outline-light">View Products</Link>
+      </Inquiry>
     </>
   );
 }

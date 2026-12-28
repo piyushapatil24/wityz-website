@@ -1,17 +1,16 @@
 import { Link } from 'react-router-dom';
-import { site, verticals } from '../content.js';
+import Social from './Social.jsx';
+import { site, verticals, img } from '../content.js';
 
 export default function Footer() {
   return (
     <footer className="footer">
       <div className="container footer-grid">
         <div>
-          <div className="logo">
-            <span className="logo-main">WITYZ</span>
-            <span className="logo-sub">GLOBAL COMMODITIES</span>
-          </div>
+          <img className="footer-logo" src={img('logo-white')} width="800" height="263" alt="WITYZ Global Commodities" loading="lazy" />
           <p style={{ marginTop: 18 }}>{site.tagline}.</p>
           <p className="footer-slogan">{site.slogan}</p>
+          <Social />
         </div>
 
         <div>

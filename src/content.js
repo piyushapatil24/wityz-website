@@ -3,9 +3,10 @@
 //  Text badalna ho toh sirf yeh file edit karo.
 // =====================================================
 
-// Images ka format. JPG mein badlo toh yahan '.jpg' likh dena.
-const EXT = '.png';
-export const img = (name) => import.meta.env.BASE_URL + 'images/' + name + (name === 'about' ? '.jpg' : EXT);
+// img = badi photo
+export const img = (name) => import.meta.env.BASE_URL + 'images/' + name + '.webp';
+// imgSmall = card ke liye chhoti photo
+export const imgSmall = (name) => import.meta.env.BASE_URL + 'images/' + name + '-sm.webp';
 export const site = {
   name: 'WITYZ Global Commodities',
   short: 'WITYZ',
@@ -13,6 +14,15 @@ export const site = {
   slogan: 'Commodities for a Better Tomorrow',
   email: 'info@wityz.com',
   address: 'Dubai, United Arab Emirates',
+};
+
+// Footer ke social icons: apne page ka link '' ke andar daalo
+export const social = {
+  LinkedIn: '',
+  Instagram: '',
+  Facebook: '',
+  X: '',
+  WhatsApp: '', // jaise https://wa.me/9715XXXXXXXX
 };
 
 export const home = {
