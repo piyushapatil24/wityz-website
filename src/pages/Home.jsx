@@ -10,6 +10,9 @@ import HomeAbout from '../components/HomeAbout.jsx';
 import Showcase from '../components/Showcase.jsx';
 import HomePrices from '../components/HomePrices.jsx';
 import HomeNews from '../components/HomeNews.jsx';
+import Earth from '../components/Earth.jsx';
+import Lane from '../components/Lane.jsx';
+import Live from '../components/Live.jsx';
 import Inquiry from '../components/Inquiry.jsx';
 import { site, home, pillars, process } from '../content.js';
 
@@ -18,6 +21,7 @@ export default function Home() {
     <>
       {/* 1. HERO: heading aur world map */}
       <section className="first">
+        <Live />
         <div className="container">
           <WorldMap>
             <h1>{home.heroTitle} <span>{home.heroHighlight}</span></h1>
@@ -28,9 +32,7 @@ export default function Home() {
             </div>
           </WorldMap>
         </div>
-        <div className="horizon">
-          <img src="/images/horizon.webp" srcSet="/images/horizon-sm.webp 1300w, /images/horizon.webp 2400w" sizes="(max-width: 760px) 220vw, 100vw" width="2400" height="640" alt="" />
-        </div>
+        <Earth className="horizon" />
       </section>
 
       {/* 2. 4 STRENGTHS */}
@@ -51,7 +53,7 @@ export default function Home() {
       {/* LIVE PRICE STRIP */}
       <PriceStrip />
       {/* CHALTI HUI COMMODITIES */}
-      <CommodityBelt />
+      <CommodityBelt reel />
 
       {/* 3. COMPANY PROFILE */}
       <HomeAbout />
@@ -105,6 +107,7 @@ export default function Home() {
           </div>
           <Link to="/connect" className="btn btn-navy">Apply Now</Link>
         </div>
+        <Lane />
       </section>
 
       {/* SAWAAL-JAWAAB */}

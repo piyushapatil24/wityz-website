@@ -1,7 +1,12 @@
 // Har page ka Google title aur description.
 // Naya page banao toh yahan ek line zaroor jodo: build ke time isi list se
 // har page ki apni HTML file aur sitemap.xml banti hai (vite.config.js dekho).
+import { verticals, productInfo } from './content.js';
+import { slug } from './products.js';
+
 const brand = 'WITYZ Global Commodities';
+
+const entry = (path, title, description) => [path, { title: `${title} | ${brand}`, description }];
 
 export const pages = {
   '/': {
@@ -51,4 +56,9 @@ export const pages = {
     title: `Privacy Policy | ${brand}`,
     description: 'How WITYZ Global Commodities collects, uses and shares the details you send through this website.',
   },
+  // Har vertical aur har commodity ka page (content.js se khud banta hai)
+  ...Object.fromEntries(verticals.flatMap((v) => [
+    entry('/commodities/' + v.id, v.title, `${v.text} Send your requirement to our Dubai trading desk.`),
+    ...v.products.map((p) => entry('/products/' + slug(p), p === v.title ? `${p}: Types and Uses` : p, `${productInfo[p]} See types, uses, specifications and shipping, and request a quote.`)),
+  ])),
 };

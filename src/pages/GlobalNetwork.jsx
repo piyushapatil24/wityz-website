@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import PageHeader from '../components/PageHeader.jsx';
+import Earth from '../components/Earth.jsx';
 import ShipRoute from '../components/ShipRoute.jsx';
 import Inquiry from '../components/Inquiry.jsx';
 import { network, img } from '../content.js';
@@ -18,9 +19,7 @@ export default function GlobalNetwork() {
       <section className="section">
         <div className="container">
           <div className="hub-card">
-            <div className="hub-pin">
-              <span className="hub-dot" />
-            </div>
+            <div className="hub-globe"><Earth full /></div>
             <div>
               <p className="eyebrow dark">Global Headquarters</p>
               <h2>{network.hub.city}</h2>

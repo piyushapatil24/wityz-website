@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { regions, network, img } from '../content.js';
 
 // Longitude/latitude ko map photo (public/images/world.webp) ke x/y mein badalta hai
@@ -35,6 +35,32 @@ export default function WorldMap({ children }) {
   const [over, setOver] = useState(null); // jis par mouse hai
   const [ready, setReady] = useState(false);
   const pick = over ?? kept;
+  const list = useRef(null);
+  const touched = useRef(false);
+
+  // Regions baari-baari se khud chamakte hain, click/touch karte hi rukte hain. Phone par cards bhi aage badhte hain
+  useEffect(() => {
+    const phone = matchMedia('(max-width: 640px)').matches;
+    const steps = phone ? regions : [...regions, null]; // laptop: beech mein saari lines
+    let n = phone ? -1 : regions.length;
+    const t = setInterval(() => {
+      const el = list.current;
+      const { top, bottom } = el.getBoundingClientRect();
+      if (touched.current || document.hidden || top > innerHeight || bottom < 0) return;
+      n = (n + 1) % steps.length;
+      if (phone) el.scrollTo({ left: el.children[n].offsetLeft - el.children[0].offsetLeft, behavior: 'smooth' });
+      setKept(steps[n]);
+    }, 3600);
+    return () => clearInterval(t);
+  }, []);
+
+  // Phone: swipe karke jo card saamne aaye, map par wahi region chamke
+  const swiped = () => {
+    const el = list.current;
+    if (!touched.current || el.scrollWidth <= el.clientWidth) return;
+    const end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
+    setKept(regions[end ? regions.length - 1 : Math.round(el.scrollLeft / (el.children[1].offsetLeft - el.children[0].offsetLeft))]);
+  };
 
   // Gold wali photos page khulne ke baad load hoti hain
   useEffect(() => {
@@ -71,7 +97,7 @@ export default function WorldMap({ children }) {
         </svg>
         <span className="wmap-hub" style={{ left: `${(HUB[0] / MAP_W) * 100}%`, top: `${((HUB[1] + 112) / MAP_H) * 100}%` }}><Pin />Dubai, UAE</span>
       </div>
-      <div className="wmap-list" onPointerLeave={() => setOver(null)}>
+      <div className="wmap-list" ref={list} onScroll={swiped} onPointerDown={() => { touched.current = true; }} onPointerLeave={() => setOver(null)}>
         {regions.map((r) => (
           <button
             key={r}

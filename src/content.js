@@ -4,9 +4,10 @@
 // =====================================================
 
 // img = badi photo
-export const img = (name) => import.meta.env.BASE_URL + 'images/' + name + '.webp';
+const base = import.meta.env?.BASE_URL ?? '/';
+export const img = (name) => base + 'images/' + name + '.webp';
 // imgSmall = card ke liye chhoti photo
-export const imgSmall = (name) => import.meta.env.BASE_URL + 'images/' + name + '-sm.webp';
+export const imgSmall = (name) => base + 'images/' + name + '-sm.webp';
 export const site = {
   name: 'WITYZ Global Commodities',
   short: 'WITYZ',

@@ -31,7 +31,7 @@ export default function Footer() {
           <h4>Commodities</h4>
           <ul>
             {verticals.map((v) => (
-              <li key={v.id}><Link to={'/commodities#' + v.id}>{v.title}</Link></li>
+              <li key={v.id}><Link to={'/commodities/' + v.id}>{v.title}</Link></li>
             ))}
           </ul>
         </div>

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import LivePhoto from '../components/LivePhoto.jsx';
 import PageHeader from '../components/PageHeader.jsx';
 import Inquiry from '../components/Inquiry.jsx';
 import { sourcing, img } from '../content.js';
@@ -23,7 +24,7 @@ export default function SourcingSupply() {
               <p className="muted" key={i}>{t}</p>
             ))}
           </div>
-          <div className="split-img" style={{ backgroundImage: `url('${img('energy')}')` }} />
+          <LivePhoto name="energy" of="energy" className="split-img" />
         </div>
       </section>
 

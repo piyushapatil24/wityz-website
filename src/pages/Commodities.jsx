@@ -1,8 +1,11 @@
 import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import PageHeader from '../components/PageHeader.jsx';
+import CommodityIcon from '../components/CommodityIcon.jsx';
+import LivePhoto from '../components/LivePhoto.jsx';
 import Inquiry from '../components/Inquiry.jsx';
 import { verticals, img } from '../content.js';
+import { slug } from '../products.js';
 
 export default function Commodities() {
   const { hash } = useLocation();
@@ -43,9 +46,9 @@ export default function Commodities() {
           className={i % 2 === 1 ? 'section alt commodity' : 'section commodity'}
         >
           <div className={i % 2 === 1 ? 'container commodity-grid reverse' : 'container commodity-grid'}>
-            <div className="commodity-img" style={{ backgroundImage: `url('${v.image}')` }}>
+            <LivePhoto name={v.id} className="commodity-img">
               <span className="vcard-no">{String(v.no).padStart(2, '0')}</span>
-            </div>
+            </LivePhoto>
 
             <div>
               <p className="eyebrow dark">{v.tagline}</p>
@@ -53,13 +56,11 @@ export default function Commodities() {
               <p className="muted">{v.text}</p>
 
               <h3 className="list-title">Products we supply</h3>
-              <ul className="product-list">
-                {v.products.map((p) => <li key={p}>{p}</li>)}
+              <ul className="plinks">
+                {v.products.map((p) => <li key={p}><Link to={'/products/' + slug(p)}><CommodityIcon name={p} />{p}</Link></li>)}
               </ul>
 
-              <Link to="/contact" className="btn btn-navy">
-                Enquire about {v.title}
-              </Link>
+              <Link to={'/commodities/' + v.id} className="btn btn-navy">Explore {v.title}</Link>
             </div>
           </div>
         </section>

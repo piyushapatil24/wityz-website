@@ -28,7 +28,14 @@ function pageFiles() {
         swap(/(<meta property="og:title" content=")[^"]*(")/, page.title)
         swap(/(<meta property="og:description" content=")[^"]*(")/, page.description)
         swap(/(<meta property="og:url" content=")[^"]*(")/, SITE + url)
-        fs.writeFileSync(path.join(dir, url.slice(1) + '.html'), html)
+        const file = path.join(dir, url.slice(1))
+        fs.mkdirSync(path.dirname(file), { recursive: true })
+        fs.writeFileSync(file + '.html', html)
+        // /products aur /commodities ke andar bhi pages hain, isliye folder mein bhi ek copy
+        if (Object.keys(pages).some((u) => u.startsWith(url + '/'))) {
+          fs.mkdirSync(file, { recursive: true })
+          fs.writeFileSync(path.join(file, 'index.html'), html)
+        }
       }
       const urls = Object.keys(pages).map((url) => `  <url><loc>${SITE}${url}</loc></url>`).join('\n')
       fs.writeFileSync(

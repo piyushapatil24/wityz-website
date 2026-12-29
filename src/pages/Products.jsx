@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import PageHeader from '../components/PageHeader.jsx';
-import { verticals, productInfo, img } from '../content.js';
+import ProductCards from '../components/ProductCards.jsx';
+import { verticals, img } from '../content.js';
 
 export default function Products() {
   // Kaunsa filter chuna hai: 'all' ya kisi vertical ka id
@@ -47,18 +47,7 @@ export default function Products() {
           </div>
 
           {/* Product cards */}
-          <div className="product-grid">
-            {shown.map((p) => (
-              <div className="product-card" key={p.name}>
-                <Link to={'/commodities#' + p.vertical.id} className="product-cat">
-                  {String(p.vertical.no).padStart(2, '0')} · {p.vertical.title}
-                </Link>
-                <h3>{p.name}</h3>
-                <p className="muted">{productInfo[p.name] || p.vertical.text}</p>
-                <Link to="/contact" className="product-link">Enquire &rarr;</Link>
-              </div>
-            ))}
-          </div>
+          <ProductCards list={shown} />
 
           <p className="center muted products-note">
             Specifications, origins and pricing are provided on request.

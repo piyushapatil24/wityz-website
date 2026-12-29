@@ -20,7 +20,7 @@ const rules = [
 export default function CommodityIcon({ name }) {
   const kind = rules.find(([r]) => r.test(name))?.[1] ?? 'sack';
   return (
-    <span className="cicon" aria-hidden="true">
+    <span className={'cicon k-' + kind} aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{art[kind]}</svg>
     </span>
   );

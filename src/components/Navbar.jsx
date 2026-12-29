@@ -40,10 +40,10 @@ export default function Navbar() {
         </Link>
 
         <button className="menu-btn" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>
-          {open ? '✕' : '☰'}
+          <i /><i /><i />
         </button>
 
-        <nav className={open ? 'nav-links open' : 'nav-links'}>
+        <nav className={open ? 'nav-links open' : 'nav-links'} onClick={(e) => e.target.closest('a') && setOpen(false)}>
           {links.map((l) =>
             l.dropdown ? (
               // Our Commodities — hover karne par 8 verticals ka menu
@@ -53,7 +53,7 @@ export default function Navbar() {
                 </NavLink>
                 <div className="drop-menu">
                   {verticals.map((v) => (
-                    <Link key={v.id} to={'/commodities#' + v.id}>{v.title}</Link>
+                    <Link key={v.id} to={'/commodities/' + v.id}>{v.title}</Link>
                   ))}
                 </div>
               </div>

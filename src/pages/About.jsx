@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import LivePhoto from '../components/LivePhoto.jsx';
 import PageHeader from '../components/PageHeader.jsx';
 import { about, pillars, img } from '../content.js';
 
@@ -22,7 +23,7 @@ export default function About() {
               <p className="muted" key={i}>{t}</p>
             ))}
           </div>
-          <div className="split-img" style={{ backgroundImage: `url('${img('hero')}')` }} />
+          <LivePhoto name="hero" of="bulk" className="split-img" />
         </div>
       </section>
 

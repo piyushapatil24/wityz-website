@@ -1,7 +1,9 @@
 import { useEffect } from 'react';
-import { Routes, Route, Link, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
+import TabBar from './components/TabBar.jsx';
+import Awake from './components/Awake.jsx';
 import Reveal from './components/Reveal.jsx';
 import Home from './pages/Home.jsx';
 import About from './pages/About.jsx';
@@ -15,22 +17,11 @@ import Connect from './pages/Connect.jsx';
 import News from './pages/News.jsx';
 import Contact from './pages/Contact.jsx';
 import PrivacyPolicy from './pages/PrivacyPolicy.jsx';
+import Product from './pages/Product.jsx';
+import Vertical from './pages/Vertical.jsx';
+import NotFound from './pages/NotFound.jsx';
 import { pages } from './pages.js';
 import { playIntro } from './intro.js';
-
-// Galat link khulne par yeh page dikhega
-function NotFound() {
-  return (
-    <section className="coming">
-      <div className="container">
-        <p className="eyebrow dark">404</p>
-        <h2>Page not found</h2>
-        <p className="muted">The page you are looking for does not exist or has been moved.</p>
-        <Link to="/" className="btn btn-navy">Back to Home</Link>
-      </div>
-    </section>
-  );
-}
 
 export default function App() {
   const { pathname, hash } = useLocation();
@@ -52,7 +43,9 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/commodities" element={<Commodities />} />
+          <Route path="/commodities/:id" element={<Vertical />} />
           <Route path="/products" element={<Products />} />
+          <Route path="/products/:id" element={<Product />} />
           <Route path="/global-network" element={<GlobalNetwork />} />
           <Route path="/sourcing-supply" element={<SourcingSupply />} />
           <Route path="/partners" element={<Partners />} />
@@ -65,7 +58,9 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
+      <TabBar />
       <Reveal />
+      <Awake />
     </>
   );
 }
