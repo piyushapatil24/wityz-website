@@ -10,6 +10,7 @@ export default function Contact() {
   // Market Prices ke "Get a Quote" se aaye toh commodity pehle se chuni hogi
   const [params] = useSearchParams();
   const asked = params.get('commodity');
+  const to = params.get('to');
   const commodity = verticals.some((v) => v.products.includes(asked)) ? asked : '';
 
   async function handleSubmit(e) {
@@ -104,7 +105,7 @@ export default function Contact() {
               </label>
               <label>
                 Quantity
-                <input name="quantity" placeholder="e.g. 50,000 MT / month" />
+                <input name="quantity" defaultValue={params.get('quantity') ?? ''} placeholder="e.g. 50,000 MT / month" />
               </label>
             </div>
 
@@ -114,6 +115,7 @@ export default function Contact() {
                 name="message"
                 rows="5"
                 required
+                defaultValue={to ? `Destination: ${to}\n` : ''}
                 placeholder="Specification, delivery port, timeline, payment terms…"
               />
             </label>

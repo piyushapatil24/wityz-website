@@ -8,10 +8,10 @@ const S = 1200 / 360;
 const miller = (lat) => 1.25 * Math.log(Math.tan(Math.PI / 4 + 0.4 * lat * (Math.PI / 180))) * (180 / Math.PI);
 const project = (lon, lat) => [16 + (lon + 170) * S, 14 + (miller(84.2) - miller(lat)) * S];
 
-// Dubai se kahan-kahan line jaaye: [region, longitude, latitude]
+// Dubai se kahan-kahan line jaaye: [region, longitude, latitude, sheher, naam kis taraf (1 = right, -1 = left), plane ya ship]
 const ROUTES = [
-  ['Europe', 4.5, 51.9], ['Asia', 121.5, 31.2], ['Asia', 103.8, 1.4], ['Asia', 72.9, 19],
-  ['Africa', 3.4, 6.5], ['Africa', 28, -26.2], ['Americas', -46.3, -23.9], ['Americas', -95.4, 29.8],
+  ['Europe', 4.5, 51.9, 'Rotterdam', -1, 'plane'], ['Asia', 121.5, 31.2, 'Shanghai', 1, 'plane'], ['Asia', 103.8, 1.4, 'Singapore', 1, 'ship'], ['Asia', 72.9, 19, 'Mumbai', 1, 'ship'],
+  ['Africa', 3.4, 6.5, 'Lagos', -1, 'ship'], ['Africa', 28, -26.2, 'Johannesburg', -1, 'plane'], ['Americas', -46.3, -23.9, 'Santos', -1, 'ship'], ['Americas', -95.4, 29.8, 'Houston', -1, 'plane'],
 ];
 const HUB = project(55.3, 25.2);
 const HOT = { 'Middle East': 'world-me', Asia: 'world-asia', Africa: 'world-africa', Europe: 'world-europe', Americas: 'world-americas' };
@@ -19,11 +19,17 @@ const HOT = { 'Middle East': 'world-me', Asia: 'world-asia', Africa: 'world-afri
 const GROUPS = { Asia: ['South Asia', 'East & Southeast Asia'], 'Middle East': ['Middle East & GCC'] };
 const countries = (r) => network.regions.filter((n) => (GROUPS[r] ?? [r]).includes(n.name)).flatMap((n) => n.countries);
 
-const lines = ROUTES.map(([region, lon, lat]) => {
+const lines = ROUTES.map(([region, lon, lat, city, side, by]) => {
   const [x, y] = project(lon, lat);
   const up = Math.hypot(x - HUB[0], y - HUB[1]) * 0.28;
-  return { region, x, y, d: `M${HUB}Q${(x + HUB[0]) / 2} ${(y + HUB[1]) / 2 - up} ${x} ${y}` };
+  return { region, city, side, by, x, y, d: `M${HUB}Q${(x + HUB[0]) / 2} ${(y + HUB[1]) / 2 - up} ${x} ${y}` };
 });
+
+// Line par chalne wale chhote plane aur ship
+const CRAFT = {
+  plane: 'M17 0c0-2-3-3-6-3H4L-4-15h-4l4 12h-7l-4-5h-3l2 8-2 8h3l4-5h7l-4 12h4L4 3h7c3 0 6-1 6-3z',
+  ship: 'M-17 3h34l-5 10h-24zM-11-4h6v5h-6zM-3-4h6v5h-6zM5-10h6V1H5zM-7-11h6v5h-6z',
+};
 
 const Pin = () => (
   <svg className="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7.5 7.5 0 0 0-7.5 7.5C4.5 15 12 22 12 22s7.5-7 7.5-12.5A7.5 7.5 0 0 0 12 2Zm0 10.3a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6Z" /></svg>
@@ -84,10 +90,11 @@ export default function WorldMap({ children }) {
               <path d={l.d} pathLength="1" style={{ '--i': i }} />
               <circle className="halo" cx={l.x} cy={l.y} r="13" />
               <circle cx={l.x} cy={l.y} r="5" />
-              <circle className="cargo" r="4.5" opacity="0">
+              <text x={l.x + l.side * 17} y={l.y + 6} textAnchor={l.side > 0 ? 'start' : 'end'}>{l.city}</text>
+              <path className={'cargo ' + l.by} d={CRAFT[l.by]} opacity="0">
                 <set attributeName="opacity" to="1" begin="0.1s" />
-                <animateMotion dur={`${6 + i * 0.7}s`} repeatCount="indefinite" path={l.d} />
-              </circle>
+                <animateMotion dur={`${6 + i * 0.7}s`} repeatCount="indefinite" rotate={l.by === 'plane' ? 'auto' : '0'} path={l.d} />
+              </path>
             </g>
           ))}
           <path className="lead" d={`M${HUB}v120`} />

@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import WorldMap from '../components/WorldMap.jsx';
 import PriceStrip from '../components/PriceStrip.jsx';
 import CommodityBelt from '../components/CommodityBelt.jsx';
+import Journey from '../components/Journey.jsx';
+import QuickQuote from '../components/QuickQuote.jsx';
 import ShipRoute from '../components/ShipRoute.jsx';
 import Assurance from '../components/Assurance.jsx';
 import Industries from '../components/Industries.jsx';
@@ -12,9 +14,17 @@ import HomePrices from '../components/HomePrices.jsx';
 import HomeNews from '../components/HomeNews.jsx';
 import Earth from '../components/Earth.jsx';
 import Lane from '../components/Lane.jsx';
+import Greeting from '../components/Greeting.jsx';
+import WorldClock from '../components/WorldClock.jsx';
 import Live from '../components/Live.jsx';
 import Inquiry from '../components/Inquiry.jsx';
-import { site, home, pillars, process } from '../content.js';
+import { site, home, pillars, verticals, regions } from '../content.js';
+
+// Hero ke numbers: content.js ki list se khud gine jaate hain
+const FACTS = [
+  [verticals.length, 'Business verticals'], [new Set(verticals.flatMap((v) => v.products)).size, 'Commodities'],
+  [regions.length, 'World regions'], [4, 'Ways to ship'],
+];
 
 export default function Home() {
   return (
@@ -22,14 +32,17 @@ export default function Home() {
       {/* 1. HERO: heading aur world map */}
       <section className="first">
         <Live />
+        <WorldClock />
         <div className="container">
           <WorldMap>
+            <Greeting />
             <h1>{home.heroTitle} <span>{home.heroHighlight}</span></h1>
             <p>{home.heroText}</p>
             <div className="actions">
               <Link to="/commodities" className="btn btn-gold">Explore Commodities</Link>
               <Link to="/contact" className="btn btn-outline-light">Business Inquiry</Link>
             </div>
+            <ul className="facts">{FACTS.map(([n, t]) => <li key={t}><b>{n}</b>{t}</li>)}</ul>
           </WorldMap>
         </div>
         <Earth className="horizon" />
@@ -73,15 +86,7 @@ export default function Home() {
             <p className="muted">An integrated international supply chain managed end-to-end.</p>
           </div>
           <ShipRoute />
-          <div className="process">
-            {process.map((s, i) => (
-              <div className="step" key={s.title}>
-                <div className="step-no">0{i + 1}</div>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-              </div>
-            ))}
-          </div>
+          <Journey />
         </div>
       </section>
 
@@ -117,10 +122,10 @@ export default function Home() {
       <Inquiry
         label="Business Inquiry"
         title="Looking to buy or supply commodities?"
-        text="Share your requirement — product, quantity, destination — and our trading desk will respond promptly."
+        text="Choose the product, quantity and destination. You can add your details on the next page."
       >
-        <Link to="/contact" className="btn btn-gold">Send an Inquiry</Link>
-        <a href={'mailto:' + site.email} className="btn btn-outline-light">{site.email}</a>
+        <QuickQuote />
+        <p className="qq-mail">Or write to <a href={'mailto:' + site.email}>{site.email}</a></p>
       </Inquiry>
     </>
   );

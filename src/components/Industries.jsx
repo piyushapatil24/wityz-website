@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { partners, img, imgSmall } from '../content.js';
+import { partners, verticals, img, imgSmall } from '../content.js';
 
 // partners.industries ke order mein icons
 const ICONS = [
@@ -13,6 +13,9 @@ const ICONS = [
   <><path d="M3 9l9-6 9 6zM5 9v9M9.700 9v9M14.300 9v9M19 9v9M3 21h18M4 18h16" /></>,
 ];
 
+// Har industry kaunsi category khareedti hai (partners.industries ke order mein)
+const BUYS = ['energy', 'coal', 'metals', 'construction', 'fertilizers', 'agriculture', 'petrochemicals', 'bulk'];
+
 export default function Industries() {
   return (
     <section className="indus">
@@ -23,12 +26,19 @@ export default function Industries() {
           <h2>Industries We Serve</h2>
         </div>
         <ul>
-          {partners.industries.map((name, i) => (
+          {partners.industries.map((name, i) => {
+            const v = verticals.find((x) => x.id === BUYS[i]);
+            return (
             <li key={name}>
+              <Link to={'/commodities/' + v.id}>
+              <img src={imgSmall(v.id)} alt="" loading="lazy" />
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICONS[i]}</svg>
-              {name}
+              <b>{name}</b>
+              <small>{v.products.slice(0, 3).join(', ')}</small>
+              </Link>
             </li>
-          ))}
+            );
+          })}
         </ul>
         <div className="center-actions"><Link to="/partners" className="btn btn-gold">Partner With Us</Link></div>
       </div>

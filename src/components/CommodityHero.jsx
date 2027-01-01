@@ -5,7 +5,7 @@ import LivePhoto from './LivePhoto.jsx';
 import { quoteLink } from '../prices.js';
 
 // Har commodity ke page ka upar wala hissa: chalti photo aur ghoomte gold rings
-export default function CommodityHero({ vertical, name, icon = name, text, trail, at, quote }) {
+export default function CommodityHero({ vertical, name, icon = name, text, trail, at, quote, children }) {
   return (
     <>
       <section className="chero">
@@ -17,6 +17,7 @@ export default function CommodityHero({ vertical, name, icon = name, text, trail
             </nav>
             <h1>{name}</h1>
             <p>{text}</p>
+            {children}
             <div className="actions">
               <Link to={quote ? quoteLink(quote) : '/contact'} className="btn btn-gold">Get a Quote</Link>
               <a href="#details" className="btn btn-outline-light">View Details</a>

@@ -10,7 +10,7 @@ const FROM = {
   earth: { opacity: 0.1, translate: '0 130px' },
   grow: { opacity: 0, scale: '0.94', translate: '0 40px' },
 };
-const ONE_BY_ONE = '.pillar, .step, .indus li, .terms dl > div, .faq-list > *, .product-card, .hub-card, .region-card, .vm-card, .value, .timeline-item, .industry, .incoterm, .contact-item, .vgrid > *, .pspecs > div, .ptypes li, .news-grid > *, .partner-grid > *';
+const ONE_BY_ONE = '.pillar, .step, .journey li, .grades li, .indus li, .terms dl > div, .faq-list > *, .product-card, .hub-card, .region-card, .vm-card, .value, .timeline-item, .industry, .incoterm, .contact-item, .vgrid > *, .psteps li, .ptypes li, .news-grid > *, .partner-grid > *';
 const RULES = [
   ['.inq-earth', 'earth'],
   ['.split-img, .commodity-img, .habout-photo, .pinfo-photo', 'photo'],
